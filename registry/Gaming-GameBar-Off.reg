@@ -1,0 +1,39 @@
+Windows Registry Editor Version 5.00
+
+; Game Bar / Game DVR off, and no Microsoft Store popup "ms-gamingoverlay".
+; Apps-Remove.ps1 removes the Xbox Game Bar. Games (e.g. Zwift) still call
+; ms-gamingoverlay: / ms-gamebar:, and with no app for it Windows opens the
+; Microsoft Store ("Results for ms-gamingoverlay"). This turns off game
+; recording and registers both links as handled, so nothing opens.
+; Undo: delete HKCU\Software\Classes\ms-gamingoverlay and ...\ms-gamebar,
+; set GameDVR_Enabled and AppCaptureEnabled back to 1, delete the policy key.
+
+[HKEY_CURRENT_USER\System\GameConfigStore]
+"GameDVR_Enabled"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\GameDVR]
+"AppCaptureEnabled"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR]
+"AllowGameDVR"=dword:00000000
+
+[HKEY_CURRENT_USER\Software\Microsoft\GameBar]
+"UseNexusForGameBarEnabled"=dword:00000000
+"ShowStartupPanel"=dword:00000000
+
+; The links open systray.exe, which does nothing and exits at once.
+[HKEY_CURRENT_USER\Software\Classes\ms-gamingoverlay]
+@="URL:ms-gamingoverlay"
+"URL Protocol"=""
+"NoOpenWith"=""
+
+[HKEY_CURRENT_USER\Software\Classes\ms-gamingoverlay\shell\open\command]
+@="\"C:\\Windows\\System32\\systray.exe\""
+
+[HKEY_CURRENT_USER\Software\Classes\ms-gamebar]
+@="URL:ms-gamebar"
+"URL Protocol"=""
+"NoOpenWith"=""
+
+[HKEY_CURRENT_USER\Software\Classes\ms-gamebar\shell\open\command]
+@="\"C:\\Windows\\System32\\systray.exe\""
