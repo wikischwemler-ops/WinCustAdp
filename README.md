@@ -94,6 +94,7 @@ Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppe
 | `Edge-Remove.cmd` | Deinstalliert Microsoft Edge samt Autostart und Verknüpfungen und sperrt die Neuinstallation über Edge Update. WebView2 bleibt (brauchen Windows und viele Apps). |
 | `Apps-Remove.cmd` | Entfernt die Apps aus `config/apps-remove.json` – wie in Customize, nur einzeln. |
 | `Start-AppList.cmd` | Startmenü nur mit schlichter App-Liste (ohne Kategorien, „Zuletzt hinzugefügt“, Empfehlungen); lädt das Startmenü sofort neu. Ohne Admin-Rechte. |
+| `Router-USB-FTP.cmd` | Legt die USB-Sticks am D-Link-Router (FTP, `ftp://viktor@192.168.0.1/`) als Netzwerkadresse *Router-USB* unter „Dieser PC“ an und öffnet sie. Kennwort fragt der Explorer beim ersten Öffnen („Kennwort speichern“ anhaken); im Skript steht keins. Anderer Benutzer: `Router-USB-FTP.cmd -User Admin`. Ohne Admin-Rechte. SAMBA (SMB1) ist am Router aus. |
 
 **Edge erst am Ende entfernen:** Nach einer Neuinstallation ist Edge der einzige Weg, einen anderen Browser herunterzuladen. `Edge-Remove` bricht deshalb ab, solange kein anderer Browser installiert ist. Reihenfolge: anderen Browser installieren, dann `Edge-Remove.cmd`. Bringt ein großes Windows-Update Edge zurück, einfach erneut ausführen.
 
