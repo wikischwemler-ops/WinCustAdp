@@ -54,6 +54,7 @@ Einen Tweak deaktivieren: Datei mit `_` davor umbenennen.
 | `Explorer-InlineAutoComplete-Off.reg` | Keine Inline-Vervollständigung von Pfaden beim Tippen |
 | `Explorer-ClassicContextMenu-On.reg` | Rechtsklick zeigt sofort das klassische, vollständige Kontextmenü |
 | `Explorer-NewTextDocument-On.reg` | Rechtsklick → Neu → *Textdokument* wieder da (fehlt, wenn Notepad nicht installiert ist) |
+| `Start-AppList-Clean.reg` | Startmenü: schlichte alphabetische App-Liste statt Kategorie-Kacheln, ohne „Zuletzt hinzugefügt“, Empfehlungen und Konto-Hinweise |
 | `Gaming-GameBar-Off.reg` | Game Bar / Spielaufzeichnung aus; kein Microsoft-Store-Fenster „ms-gamingoverlay“ mehr beim Start von Spielen (z. B. Zwift), nachdem `Apps-Remove.ps1` die Xbox Game Bar entfernt hat |
 | `Opera-PopupBlocker-On.reg` | Opera: uBlock Origin blendet Cookie-Banner, Newsletter- und Rabatt-Popups aus (Filterlisten per Richtlinie; uBlock Origin einmal installieren, siehe unten) |
 | `Search-Web-Off.reg` | Suche ohne Web-/Bing-Ergebnisse |
