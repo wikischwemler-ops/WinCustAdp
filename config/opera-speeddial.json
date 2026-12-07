@@ -10,6 +10,8 @@
     { "name": "Aufzug",            "url": "http://modellaufzug.local/api/info" },
     { "name": "GoveeRemote",       "url": "https://github.com/wikischwemler-ops/GoveeRemote" },
     { "name": "Router D-Link",     "url": "http://192.168.0.1/" },
-    { "name": "GitHub",            "url": "https://github.com/wikischwemler-ops" }
+    { "name": "Speedport",         "url": "http://192.168.2.1/" },
+    { "name": "GitHub",            "url": "https://github.com/wikischwemler-ops" },
+    { "name": "Claude",            "url": "https://claude.ai/" }
   ]
 }
