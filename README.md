@@ -71,6 +71,14 @@ Die Suche findet danach nur noch Apps und Einstellungen. Die Suche im Explorer-O
 
 Cookie-Banner werden nur ausgeblendet, nichts wird akzeptiert. Funktioniert eine Seite danach nicht richtig: uBlock-Symbol → großer Schalter, dann gilt für diese Seite keine Filterung.
 
+## Eigene Startseite für Opera (`opera-startseite/`)
+
+Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen direkt) und deine Kacheln in Gruppen; bei Geräten im Heimnetz zeigt ein Punkt, ob sie erreichbar sind.
+
+Einmal einrichten: `opera://extensions` öffnen → oben rechts **Entwicklermodus** an → **Entpackte Erweiterung laden** → Ordner `opera-startseite` wählen. Übernimmt Opera den neuen Tab nicht, öffnet das Symbol der Erweiterung in der Symbolleiste die Seite.
+
+Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
+
 ## Apps entfernen
 
 `scripts/Apps-Remove.ps1` entfernt alle Apps aus [`config/apps-remove.json`](config/apps-remove.json) – für alle Benutzer und aus dem Windows-Abbild, damit sie für neue Benutzer nicht wiederkommen. Nicht installierte Apps werden übersprungen.
