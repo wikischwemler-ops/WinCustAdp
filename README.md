@@ -71,6 +71,16 @@ Die Suche findet danach nur noch Apps und Einstellungen. Die Suche im Explorer-O
 
 Cookie-Banner werden nur ausgeblendet, nichts wird akzeptiert. Funktioniert eine Seite danach nicht richtig: uBlock-Symbol → großer Schalter, dann gilt für diese Seite keine Filterung.
 
+## Eigene Startseite für Opera (`opera-startseite/`)
+
+Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen direkt) und deine Kacheln in Gruppen; bei Geräten im Heimnetz zeigt ein Punkt, ob sie erreichbar sind.
+
+Einmal einrichten: `opera://extensions` öffnen → oben rechts **Entwicklermodus** an → **Entpackte Erweiterung laden** → Ordner `opera-startseite` wählen. Übernimmt Opera den neuen Tab nicht, öffnet das Symbol der Erweiterung in der Symbolleiste die Seite.
+
+Beim Opera-Start direkt diese Seite: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**. Trägt die Seite als Startadresse in alle Opera-Verknüpfungen ein (Startmenü, Desktop, Taskleiste); Tabs der letzten Sitzung kommen trotzdem wieder. Rückgängig: `manual\Opera-StartseiteBeimStart.cmd -Undo`. Gilt nicht, wenn Opera über einen Link aus einem anderen Programm startet.
+
+Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
+
 ## Apps entfernen
 
 `scripts/Apps-Remove.ps1` entfernt alle Apps aus [`config/apps-remove.json`](config/apps-remove.json) – für alle Benutzer und aus dem Windows-Abbild, damit sie für neue Benutzer nicht wiederkommen. Nicht installierte Apps werden übersprungen.
@@ -94,6 +104,7 @@ Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppe
 | `Edge-Remove.cmd` | Deinstalliert Microsoft Edge samt Autostart und Verknüpfungen und sperrt die Neuinstallation über Edge Update. WebView2 bleibt (brauchen Windows und viele Apps). |
 | `Apps-Remove.cmd` | Entfernt die Apps aus `config/apps-remove.json` – wie in Customize, nur einzeln. |
 | `Start-AppList.cmd` | Startmenü nur mit schlichter App-Liste (ohne Kategorien, „Zuletzt hinzugefügt“, Empfehlungen); lädt das Startmenü sofort neu. Ohne Admin-Rechte. |
+| `Opera-Startseite.cmd` | Opera-Startseite ohne Werbung, nur eigene Kacheln: verschiebt Partner-Kacheln (Booking, Temu, OTTO, TUI, AliExpress …) in den Papierkorb, damit Opera sie nicht wieder anlegt, schaltet Werbebenachrichtigungen, Vorschläge, Shopping-Deals und „akzeptable Werbung“ ab und legt die Kacheln aus [`config/opera-speeddial.json`](config/opera-speeddial.json) in dieser Reihenfolge an (selbst angelegte bleiben dahinter). Schließt und startet Opera neu, braucht Python (installiert `cryptography` bei Bedarf). Ohne Admin-Rechte. |
 
 **Edge erst am Ende entfernen:** Nach einer Neuinstallation ist Edge der einzige Weg, einen anderen Browser herunterzuladen. `Edge-Remove` bricht deshalb ab, solange kein anderer Browser installiert ist. Reihenfolge: anderen Browser installieren, dann `Edge-Remove.cmd`. Bringt ein großes Windows-Update Edge zurück, einfach erneut ausführen.
 
