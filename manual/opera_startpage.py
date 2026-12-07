@@ -42,6 +42,9 @@ CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
 PREF_SETTINGS = {
     ("startpage", "show_campaigns"): False,
     ("browser", "promotions_enabled"): False,
+    # Banner campaigns ("Holiday Shopping") come from Opera's campaign
+    # server; pointing it at a closed local port means none can load.
+    ("startpage", "campaigns", "custom_server"): "http://127.0.0.1:9/",
     ("speeddial", "show_suggestions"): False,
     ("speeddial", "hide_suggestions"): True,
     ("continue_on_mixed", "special_deals_enabled"): False,

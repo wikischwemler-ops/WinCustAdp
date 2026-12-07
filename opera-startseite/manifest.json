@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meine Startseite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Neuer Tab ohne Werbung: Google-Suche und eigene Kacheln.",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "action": { "default_title": "Meine Startseite" },
