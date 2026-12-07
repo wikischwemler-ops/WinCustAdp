@@ -77,6 +77,8 @@ Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen di
 
 Einmal einrichten: `opera://extensions` öffnen → oben rechts **Entwicklermodus** an → **Entpackte Erweiterung laden** → Ordner `opera-startseite` wählen. Übernimmt Opera den neuen Tab nicht, öffnet das Symbol der Erweiterung in der Symbolleiste die Seite.
 
+Beim Opera-Start direkt diese Seite: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**. Trägt die Seite als Startadresse in alle Opera-Verknüpfungen ein (Startmenü, Desktop, Taskleiste); Tabs der letzten Sitzung kommen trotzdem wieder. Rückgängig: `manual\Opera-StartseiteBeimStart.cmd -Undo`. Gilt nicht, wenn Opera über einen Link aus einem anderen Programm startet.
+
 Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
 
 ## Apps entfernen
