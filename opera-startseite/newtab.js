@@ -68,3 +68,24 @@ for (const group of GROUPS) {
   section.append(h, grid);
   root.append(section);
 }
+
+// "Verlauf löschen": clears the browser history, which is what the address
+// bar lists under HISTORY. Only works inside the extension (chrome-extension://).
+const clearBtn = document.getElementById("clear-history");
+const clearStatus = document.getElementById("clear-status");
+if (!globalThis.chrome?.browsingData) {
+  clearBtn.hidden = true;
+} else {
+  clearBtn.addEventListener("click", async () => {
+    if (!confirm("Den ganzen Browserverlauf löschen?\nAnmeldungen und Cookies bleiben erhalten.")) return;
+    clearBtn.disabled = true;
+    try {
+      await chrome.browsingData.removeHistory({ since: 0 });
+      clearStatus.textContent = "Verlauf gelöscht.";
+    } catch (err) {
+      clearStatus.textContent = "Fehler: " + err.message;
+    } finally {
+      clearBtn.disabled = false;
+    }
+  });
+}

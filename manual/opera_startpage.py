@@ -53,6 +53,10 @@ PREF_SETTINGS = {
     ("continue_shopping", "amazon_visibility_state"):
         '{"state":"hidden","timestamp":null,"actionTimestamp":0}',
     ("adblocker", "acceptable_ads", "enabled"): False,
+    # Address bar: no Google search suggestions while typing ("SUGGESTIONS"),
+    # no promoted/sponsored entries.
+    ("search", "suggest_enabled"): False,
+    ("dropdown", "promotedSuggestions", "enabled"): False,
 }
 
 
