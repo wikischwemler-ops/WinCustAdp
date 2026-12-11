@@ -118,9 +118,19 @@ def update_bookmarks(bm: dict, tiles: list) -> list:
             kept.append(c)
 
     by_url = {c.get("url", "").rstrip("/"): c for c in kept}
+    by_name = {c.get("name"): c for c in kept if c.get("type") == "url"}
     ordered = []
     for t in tiles:
         c = by_url.pop(t["url"].rstrip("/"), None)
+        if c is None and t["name"] in by_name:
+            # Same tile, new address: update it instead of adding a second one.
+            c = by_name[t["name"]]
+            by_url.pop(c.get("url", "").rstrip("/"), None)
+            print(f"  ~ {t['name']}: {c.get('url')} -> {t['url']}")
+            c["url"] = t["url"]
+            for key in ("imageData", "imageDataType", "imageID", "imageType",
+                        "original_image_id_for_custom_sd", "favicon_url"):
+                (c.get("meta_info") or {}).pop(key, None)
         if c is None:
             c = {"date_added": _chrome_time(), "date_last_used": "0",
                  "guid": str(uuid.uuid4()), "id": str(next_id),
@@ -175,6 +185,10 @@ def main() -> int:
             return 1
     with open(CONFIG, encoding="utf-8") as f:
         tiles = json.load(f)["tiles"]
+    startseite = "file:///" + os.path.abspath(os.path.join(
+        os.path.dirname(CONFIG), "..", "opera-startseite")).replace("\\", "/")
+    for t in tiles:
+        t["url"] = t["url"].replace("{startseite}", startseite)
     with open(BOOKMARKS, encoding="utf-8") as f:
         bm = json.load(f)
     with open(PREFS, encoding="utf-8") as f:

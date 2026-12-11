@@ -1,14 +1,14 @@
 {
-  "_comment": "Tiles on the Opera start page (Speed Dial), in this order. Used by manual/Opera-Startseite.cmd. Tiles you added yourself in Opera stay, after these.",
+  "_comment": "Tiles on the Opera start page (Speed Dial), in this order. Used by manual/Opera-Startseite.cmd. A tile with the same name gets the new address; tiles you added yourself stay, after these. {startseite} = file URL of the opera-startseite folder.",
   "tiles": [
-    { "name": "NetMonitor",        "url": "http://127.0.0.1:8765/" },
+    { "name": "NetMonitor",        "url": "{startseite}/netmonitor.html" },
     { "name": "SolarMonitor",      "url": "https://wikischwemler-ops.github.io/SolarMonitor/" },
     { "name": "Garmin Dashboard",  "url": "https://wikischwemler-ops.github.io/MySportDashBoard/" },
     { "name": "Garmin Connect",    "url": "https://connect.garmin.com/modern/" },
     { "name": "SearchRadar",       "url": "https://wikischwemler-ops.github.io/SearchRadar/" },
     { "name": "SportEvent Monitor","url": "https://wikischwemler-ops.github.io/sportevent-registration-monitor/" },
     { "name": "Aufzug",            "url": "http://modellaufzug.local/api/info" },
-    { "name": "GoveeRemote",       "url": "https://github.com/wikischwemler-ops/GoveeRemote" },
+    { "name": "GoveeRemote",       "url": "http://goveeremote.local/" },
     { "name": "Router D-Link",     "url": "http://192.168.0.1/" },
     { "name": "Speedport",         "url": "http://192.168.2.1/" },
     { "name": "GitHub",            "url": "https://github.com/wikischwemler-ops" },
