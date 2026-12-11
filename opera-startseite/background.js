@@ -1,12 +1,16 @@
 // Opera ignores "chrome_url_overrides.newtab" and opens its own Speed Dial
 // for every new tab (Ctrl+T, "+" button). So: every new tab that shows
-// Opera's start page, or no address yet, is replaced by our own page.
+// Opera's start page is replaced by our own page.
 const PAGE = chrome.runtime.getURL("newtab.html");
-// Opera's start page shows up as chrome://startpage/ or chrome://startpageshared/.
+// Opera's start page shows up as chrome://startpage/ or chrome://startpageshared/
+// (a new tab carries it in pendingUrl right away).
 const OPERA_START = /^(chrome|opera):\/\/(startpage|newtab|speeddial)\w*/i;
 
+// Only a tab that is definitely Opera's start page. A tab without an address
+// is NOT one: web pages (chats, mail) open links as an empty tab first and
+// fill in the address a moment later; replacing those lost the link.
 function isStartPage(url) {
-  return !url || OPERA_START.test(url);
+  return !!url && OPERA_START.test(url);
 }
 
 async function replace(tab) {
