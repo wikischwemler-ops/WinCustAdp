@@ -75,9 +75,9 @@ Cookie-Banner werden nur ausgeblendet, nichts wird akzeptiert. Funktioniert eine
 
 Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen direkt) und deine Kacheln in Gruppen; bei Geräten im Heimnetz zeigt ein Punkt, ob sie erreichbar sind.
 
-Einmal einrichten: `opera://extensions` öffnen → oben rechts **Entwicklermodus** an → **Entpackte Erweiterung laden** → Ordner `opera-startseite` wählen. Übernimmt Opera den neuen Tab nicht, öffnet das Symbol der Erweiterung in der Symbolleiste die Seite.
+Einrichten: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**, danach Opera über Startmenü oder Desktop starten. Trägt in alle Opera-Verknüpfungen (Startmenü, Desktop, Taskleiste) die Seite als Startadresse und die Erweiterung aus `opera-startseite` ein (`--load-extension`). Die Erweiterung ersetzt jeden neuen Tab (Strg+T, „+“) durch die eigene Seite, weil Opera den Neuen Tab offiziell nicht übernehmen lässt. Tabs der letzten Sitzung kommen trotzdem wieder. Rückgängig: `manual\Opera-StartseiteBeimStart.cmd -Undo`. Gilt nicht, wenn Opera über einen Link aus einem anderen Programm startet; dann kommt Operas eigener Neuer Tab.
 
-Beim Opera-Start direkt diese Seite: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**. Trägt die Seite als Startadresse in alle Opera-Verknüpfungen ein (Startmenü, Desktop, Taskleiste); Tabs der letzten Sitzung kommen trotzdem wieder. Rückgängig: `manual\Opera-StartseiteBeimStart.cmd -Undo`. Gilt nicht, wenn Opera über einen Link aus einem anderen Programm startet.
+Operas eigene Kacheln (Speed Dial mit Partnerwerbung wie Temu, Booking, OTTO) ganz aus: Die Einstellung `startpage.hide_speeddial` ist geschützt und lässt sich nicht in die Datei `Preferences` schreiben. Gesetzt wurde sie über Operas Einstellungsseite (`chrome.settingsPrivate`, Opera mit `--remote-debugging-port` gestartet).
 
 Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
 
