@@ -75,6 +75,8 @@ Cookie-Banner werden nur ausgeblendet, nichts wird akzeptiert. Funktioniert eine
 
 Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen direkt) und deine Kacheln in Gruppen; bei Geräten im Heimnetz zeigt ein Punkt, ob sie erreichbar sind.
 
+Unten auf der Seite löscht **🧹 Verlauf löschen** (nach einer Rückfrage) den ganzen Browserverlauf, also die Liste HISTORY in der Adressleiste. Anmeldungen und Cookies bleiben. Die Google-Suchvorschläge beim Tippen (SUGGESTIONS) schaltet `manual/Opera-Startseite.cmd` ab (`search.suggest_enabled`).
+
 Einrichten: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**, danach Opera über Startmenü oder Desktop starten. Trägt in alle Opera-Verknüpfungen (Startmenü, Desktop, Taskleiste) die Seite als Startadresse und die Erweiterung aus `opera-startseite` ein (`--load-extension`). Die Erweiterung ersetzt jeden neuen Tab (Strg+T, „+“) durch die eigene Seite, weil Opera den Neuen Tab offiziell nicht übernehmen lässt. Tabs der letzten Sitzung kommen trotzdem wieder. Rückgängig: `manual\Opera-StartseiteBeimStart.cmd -Undo`. Gilt nicht, wenn Opera über einen Link aus einem anderen Programm startet; dann kommt Operas eigener Neuer Tab.
 
 Operas eigene Kacheln (Speed Dial mit Partnerwerbung wie Temu, Booking, OTTO) ganz aus: Die Einstellung `startpage.hide_speeddial` ist geschützt und lässt sich nicht in die Datei `Preferences` schreiben. Gesetzt wurde sie über Operas Einstellungsseite (`chrome.settingsPrivate`, Opera mit `--remote-debugging-port` gestartet).

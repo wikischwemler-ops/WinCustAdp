@@ -5,12 +5,15 @@ const PAGE = chrome.runtime.getURL("newtab.html");
 // Opera's start page shows up as chrome://startpage/ or chrome://startpageshared/
 // (a new tab carries it in pendingUrl right away).
 const OPERA_START = /^(chrome|opera):\/\/(startpage|newtab|speeddial)\w*/i;
+// The Opera shortcut opens this page as a file (file:///…/opera-startseite/newtab.html).
+// It is swapped for the extension copy, because only that one may delete the history.
+const FILE_PAGE = /^file:\/\/\/.*\/opera-startseite\/newtab\.html$/i;
 
 // Only a tab that is definitely Opera's start page. A tab without an address
 // is NOT one: web pages (chats, mail) open links as an empty tab first and
 // fill in the address a moment later; replacing those lost the link.
 function isStartPage(url) {
-  return !!url && OPERA_START.test(url);
+  return !!url && (OPERA_START.test(url) || FILE_PAGE.test(url));
 }
 
 async function replace(tab) {
@@ -30,14 +33,14 @@ chrome.tabs.onCreated.addListener((tab) => {
 });
 
 chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
-  if (info.url && OPERA_START.test(info.url)) replace(tab);
+  if (info.url && (OPERA_START.test(info.url) || FILE_PAGE.test(info.url))) replace(tab);
 });
 
 // Start page tabs that were already open (restored session) are replaced too.
 async function sweep() {
   for (const tab of await chrome.tabs.query({})) {
     const url = tab.pendingUrl || tab.url;
-    if (url && OPERA_START.test(url)) replace(tab);
+    if (url && (OPERA_START.test(url) || FILE_PAGE.test(url))) replace(tab);
   }
 }
 chrome.runtime.onStartup.addListener(sweep);
