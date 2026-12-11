@@ -58,7 +58,7 @@ for (const group of GROUPS) {
       const dot = document.createElement("span");
       dot.className = "dot";
       a.append(dot);
-      online(t.url).then((ok) => {
+      online(t.check || t.url).then((ok) => {
         dot.classList.add(ok ? "on" : "off");
         dot.title = ok ? "erreichbar" : "nicht erreichbar";
       });
