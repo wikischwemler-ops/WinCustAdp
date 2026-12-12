@@ -27,6 +27,7 @@ const GROUPS = [
     tiles: [
       { name: "SearchRadar", url: "https://wikischwemler-ops.github.io/SearchRadar/", icon: "🔎" },
       { name: "Kleinanzeigen", url: "https://www.kleinanzeigen.de/",              icon: "🏷️" },
+      { name: "WhatsApp",    url: "https://web.whatsapp.com/",                      icon: "💬" },
       { name: "GitHub",      url: "https://github.com/wikischwemler-ops",           icon: "🐙" },
       { name: "Claude",      url: "https://claude.ai/",                             icon: "✳️" }
     ]
