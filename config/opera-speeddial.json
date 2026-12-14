@@ -7,7 +7,7 @@
     { "name": "Garmin Connect",    "url": "https://connect.garmin.com/modern/" },
     { "name": "SearchRadar",       "url": "https://wikischwemler-ops.github.io/SearchRadar/" },
     { "name": "SportEvent Monitor","url": "https://wikischwemler-ops.github.io/sportevent-registration-monitor/" },
-    { "name": "Aufzug",            "url": "http://modellaufzug.local/api/info" },
+    { "name": "Aufzug",            "url": "http://127.0.0.1:8770/" },
     { "name": "GoveeRemote",       "url": "http://goveeremote.local/" },
     { "name": "Router D-Link",     "url": "http://192.168.0.1/" },
     { "name": "Speedport",         "url": "http://192.168.2.1/" },
