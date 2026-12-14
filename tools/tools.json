@@ -1,33 +1,63 @@
 {
-  "_comment": "Liste fuer tools-installieren.bat. Pro Eintrag: name (Kurzname, auch fuer -Nur), repo (GitHub owner/name), asset (Regex auf den Dateinamen im neuesten Release), displayName (Teil des Namens unter 'Apps & Features', erkennt schon installierte Version), installArgs (Argumente fuer msiexec nach /i datei).",
+  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
   "downloadDir": "downloads",
   "tools": [
     {
+      "name": "git",
+      "source": "github",
+      "repo": "git-for-windows/git",
+      "asset": "^Git-[\\d.]+-64-bit\\.exe$",
+      "displayName": "Git",
+      "installArgs": "/VERYSILENT /NORESTART /NOCANCEL /SP-"
+    },
+    {
+      "name": "notepad++",
+      "source": "github",
+      "repo": "notepad-plus-plus/notepad-plus-plus",
+      "asset": "\\.Installer\\.x64\\.msi$",
+      "displayName": "Notepad++*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "opera",
+      "source": "url",
+      "url": "https://net.geo.opera.com/opera/stable/windows",
+      "fileName": "OperaSetup.exe",
+      "displayName": "Opera*",
+      "skipIfInstalled": true,
+      "signer": "Opera",
+      "installArgs": "/silent /launchopera=0 /setdefaultbrowser=0 /desktopshortcut=0 /pintotaskbar=0 /allusers=0"
+    },
+    {
       "name": "wordcraft",
+      "source": "github",
       "repo": "storytold/wordcraft",
       "asset": "-windows-x64\\.msi$",
-      "displayName": "wordcraft",
+      "displayName": "*wordcraft*",
       "installArgs": "/qn /norestart"
     },
     {
       "name": "deckcraft",
+      "source": "github",
       "repo": "storytold/deckcraft",
       "asset": "-windows-x64\\.msi$",
-      "displayName": "deckcraft",
+      "displayName": "*deckcraft*",
       "installArgs": "/qn /norestart"
     },
     {
       "name": "vectorcraft",
+      "source": "github",
       "repo": "storytold/vectorcraft",
       "asset": "-windows-x64\\.msi$",
-      "displayName": "vectorcraft",
+      "displayName": "*vectorcraft*",
       "installArgs": "/qn /norestart"
     },
     {
       "name": "gridcraft",
+      "source": "github",
       "repo": "storytold/gridcraft",
       "asset": "-windows-x64\\.msi$",
-      "displayName": "gridcraft",
+      "displayName": "*gridcraft*",
       "installArgs": "/qn /norestart"
     }
   ]
