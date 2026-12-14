@@ -1,0 +1,494 @@
+﻿{
+    "Created":  "2026-12-14T10:45:31",
+    "Classic":  [
+                    {
+                        "Name":  "Copilot",
+                        "Version":  "159.0.4402.55",
+                        "Publisher":  "Microsoft Corporation",
+                        "InstallDate":  "20261214"
+                    },
+                    {
+                        "Name":  "Dolby Vision PQ Config Installer",
+                        "Version":  "2.0.1.0",
+                        "Publisher":  "Dolby",
+                        "InstallDate":  "20261207"
+                    },
+                    {
+                        "Name":  "Git",
+                        "Version":  "2.56.1.2",
+                        "Publisher":  "The Git Development Community",
+                        "InstallDate":  "20261214"
+                    },
+                    {
+                        "Name":  "Lenovo Vantage Service",
+                        "Version":  "5.1.2611.12",
+                        "Publisher":  "Lenovo Group Ltd.",
+                        "InstallDate":  "20261214"
+                    },
+                    {
+                        "Name":  "Microsoft Edge",
+                        "Version":  "159.0.4402.55",
+                        "Publisher":  "Microsoft Corporation",
+                        "InstallDate":  "20261214"
+                    },
+                    {
+                        "Name":  "Microsoft OneDrive",
+                        "Version":  "26.218.1108.0006",
+                        "Publisher":  "Microsoft Corporation",
+                        "InstallDate":  null
+                    },
+                    {
+                        "Name":  "Notepad++ (64-bit x64)",
+                        "Version":  "8.9.9.1",
+                        "Publisher":  "Notepad++ Team",
+                        "InstallDate":  null
+                    },
+                    {
+                        "Name":  "Opera Stable 142.0.6098.9",
+                        "Version":  "142.0.6098.9",
+                        "Publisher":  "Opera Software",
+                        "InstallDate":  null
+                    }
+                ],
+    "Store":  [
+                  {
+                      "Name":  "1527c705-839a-4832-9118-54d4Bd6a0c89",
+                      "Version":  "10.0.19640.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "1527c705-839a-4832-9118-54d4Bd6a0c89_10.0.19640.1000_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "AdvancedMicroDevicesInc-2.AMDRadeonSoftware",
+                      "Version":  "10.21.10044.0",
+                      "Publisher":  "CN=0A0B0503-04C2-4CCF-9BC2-4F164DC80FEE",
+                      "PackageFullName":  "AdvancedMicroDevicesInc-2.AMDRadeonSoftware_10.21.10044.0_x64__0a9344xs7nr4m"
+                  },
+                  {
+                      "Name":  "c5e2524a-ea46-4f67-841f-6a9465d9d515",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "c5e2524a-ea46-4f67-841f-6a9465d9d515_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Claude",
+                      "Version":  "19.9903.1.0",
+                      "Publisher":  "CN=\"Anthropic, PBC\", O=\"Anthropic, PBC\", L=San Francisco, S=California, C=US, SERIALNUMBER=4860621, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US",
+                      "PackageFullName":  "Claude_19.9903.1.0_x64__pzs8sxrjxfjjc"
+                  },
+                  {
+                      "Name":  "DolbyLaboratories.DolbyAtmosSpeakerSystem",
+                      "Version":  "3.30000.4.0",
+                      "Publisher":  "CN=58D26209-1D57-482C-B403-B655571B5C7B",
+                      "PackageFullName":  "DolbyLaboratories.DolbyAtmosSpeakerSystem_3.30000.4.0_x64__rz1tebttyb220"
+                  },
+                  {
+                      "Name":  "E046963F.LenovoCompanion",
+                      "Version":  "10.2611.13.0",
+                      "Publisher":  "CN=8F32EFB2-B494-4AEC-A27C-4B0736252363",
+                      "PackageFullName":  "E046963F.LenovoCompanion_10.2611.13.0_x64__k1h2ywk1493x8"
+                  },
+                  {
+                      "Name":  "E2A4F912-2574-4A75-9BB0-0D023378592B",
+                      "Version":  "10.0.19640.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "E2A4F912-2574-4A75-9BB0-0D023378592B_10.0.19640.1000_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.AAD.BrokerPlugin",
+                      "Version":  "1000.19580.1000.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.AAD.BrokerPlugin_1000.19580.1000.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.AccountsControl",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.AccountsControl_10.0.22621.1_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.AsyncTextService",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.AsyncTextService_10.0.22621.1_neutral__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.BioEnrollment",
+                      "Version":  "10.0.19587.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.BioEnrollment_10.0.19587.1000_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.CredDialogHost",
+                      "Version":  "10.0.19595.1001",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.CredDialogHost_10.0.19595.1001_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.DesktopAppInstaller",
+                      "Version":  "1.17.10691.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.DesktopAppInstaller_1.17.10691.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.ECApp",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.ECApp_10.0.22621.2506_neutral__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.Edge.GameAssist",
+                      "Version":  "1.0.4019.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Edge.GameAssist_1.0.4019.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.HEIFImageExtension",
+                      "Version":  "1.0.43012.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.HEIFImageExtension_1.0.43012.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.HEVCVideoExtension",
+                      "Version":  "1.0.50361.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.HEVCVideoExtension_1.0.50361.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.LockApp",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.LockApp_10.0.22621.1_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.MicrosoftEdge.Stable",
+                      "Version":  "159.0.4402.55",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.MicrosoftEdge.Stable_159.0.4402.55_neutral__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.MicrosoftEdgeDevToolsClient",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.MicrosoftEdgeDevToolsClient_1000.22621.1.0_neutral_neutral_8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.MicrosoftOfficeHub",
+                      "Version":  "159.0.4402.55",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.MicrosoftOfficeHub_159.0.4402.55_neutral__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.MicrosoftStickyNotes",
+                      "Version":  "4.0.422.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.MicrosoftStickyNotes_4.0.422.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.OutlookForWindows",
+                      "Version":  "1.2026.1026.100",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.OutlookForWindows_1.2026.1026.100_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.Paint",
+                      "Version":  "11.2609.441.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.PowerAutomateDesktop",
+                      "Version":  "1.0.219.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.PowerAutomateDesktop_1.0.219.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.RawImageExtension",
+                      "Version":  "2.1.30391.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.RawImageExtension_2.1.30391.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.SecHealthUI",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.SecHealthUI_1000.22621.1.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.StorePurchaseApp",
+                      "Version":  "12008.1001.1.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.StorePurchaseApp_12008.1001.1.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.VP9VideoExtensions",
+                      "Version":  "1.0.50901.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.VP9VideoExtensions_1.0.50901.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WebMediaExtensions",
+                      "Version":  "1.0.42192.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WebMediaExtensions_1.0.42192.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WebpImageExtension",
+                      "Version":  "1.0.42351.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WebpImageExtension_1.0.42351.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WidgetsPlatformRuntime",
+                      "Version":  "1.6.23.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WidgetsPlatformRuntime_1.6.23.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.Win32WebViewHost",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Win32WebViewHost_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.Apprep.ChxApp",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.Apprep.ChxApp_1000.22621.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.AssignedAccessLockApp",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.AssignedAccessLockApp_1000.22621.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.CallingShellApp",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.CallingShellApp_1000.22621.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.CapturePicker",
+                      "Version":  "10.0.19580.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.CapturePicker_10.0.19580.1000_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.CloudExperienceHost",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.CloudExperienceHost_10.0.22621.2506_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.ContentDeliveryManager",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.ContentDeliveryManager_10.0.22621.2506_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.NarratorQuickStart",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.NarratorQuickStart_10.0.22621.1_neutral_neutral_8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.OOBENetworkCaptivePortal",
+                      "Version":  "10.0.21302.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.OOBENetworkCaptivePortal_10.0.21302.1000_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.OOBENetworkConnectionFlow",
+                      "Version":  "10.0.21302.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.OOBENetworkConnectionFlow_10.0.21302.1000_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.ParentalControls",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.ParentalControls_1000.22621.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.PeopleExperienceHost",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.PeopleExperienceHost_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.Photos",
+                      "Version":  "21.21030.25003.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.Photos_21.21030.25003.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.PinningConfirmationDialog",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.PinningConfirmationDialog_1000.22621.1.0_neutral__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.PrintQueueActionCenter",
+                      "Version":  "1.0.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.PrintQueueActionCenter_1.0.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.SecureAssessmentBrowser",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.SecureAssessmentBrowser_10.0.22621.2506_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.ShellExperienceHost",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.ShellExperienceHost_10.0.22621.2506_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.StartMenuExperienceHost",
+                      "Version":  "10.0.22621.2506",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.StartMenuExperienceHost_10.0.22621.2506_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.Windows.XGpuEjectDialog",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.Windows.XGpuEjectDialog_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsAlarms",
+                      "Version":  "1.0.75.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsAlarms_1.0.75.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsCalculator",
+                      "Version":  "10.2103.8.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsCalculator_10.2103.8.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsCamera",
+                      "Version":  "2022.2201.4.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsCamera_2022.2201.4.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "microsoft.windowscommunicationsapps",
+                      "Version":  "16005.14326.20544.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "microsoft.windowscommunicationsapps_16005.14326.20544.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsNotepad",
+                      "Version":  "11.2112.32.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsNotepad_11.2112.32.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsSoundRecorder",
+                      "Version":  "1.0.42.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsSoundRecorder_1.0.42.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsStore",
+                      "Version":  "22610.1401.18.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsStore_22610.1401.18.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.WindowsTerminal",
+                      "Version":  "1.12.10983.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.WindowsTerminal_1.12.10983.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "Microsoft.XboxGameCallableUI",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.XboxGameCallableUI_1000.22621.1.0_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Microsoft.ZuneMusic",
+                      "Version":  "11.2610.5.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Microsoft.ZuneMusic_11.2610.5.0_x64__8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "MicrosoftWindows.Client.CBS",
+                      "Version":  "1000.22681.1000.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "MicrosoftWindows.Client.CBS_1000.22681.1000.0_x64__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "MicrosoftWindows.Client.Core",
+                      "Version":  "1000.22645.1000.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "MicrosoftWindows.Client.Core_1000.22645.1000.0_x64__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "MicrosoftWindows.Client.FileExp",
+                      "Version":  "1000.22651.1000.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "MicrosoftWindows.Client.FileExp_1000.22651.1000.0_x64__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "MicrosoftWindows.Client.WebExperience",
+                      "Version":  "526.28801.60.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "MicrosoftWindows.UndockedDevKit",
+                      "Version":  "10.0.22621.1",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "MicrosoftWindows.UndockedDevKit_10.0.22621.1_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "NcsiUwpApp",
+                      "Version":  "1000.22621.1.0",
+                      "Publisher":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "NcsiUwpApp_1000.22621.1.0_neutral_neutral_8wekyb3d8bbwe"
+                  },
+                  {
+                      "Name":  "NotepadPlusPlus",
+                      "Version":  "1.0.0.0",
+                      "Publisher":  "E=don.h@free.fr, CN=\"NOTEPAD++\", O=\"NOTEPAD++\", L=Paris, S=Île-de-France, C=FR",
+                      "PackageFullName":  "NotepadPlusPlus_1.0.0.0_neutral__2247w0b46hfww"
+                  },
+                  {
+                      "Name":  "RealtekSemiconductorCorp.RealtekAudioControl",
+                      "Version":  "1.1.137.0",
+                      "Publisher":  "CN=83564403-0B26-46B8-9D84-040F43691D31",
+                      "PackageFullName":  "RealtekSemiconductorCorp.RealtekAudioControl_1.1.137.0_x64__dt26b99r8h8gj"
+                  },
+                  {
+                      "Name":  "Windows.CBSPreview",
+                      "Version":  "10.0.19580.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Windows.CBSPreview_10.0.19580.1000_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "windows.immersivecontrolpanel",
+                      "Version":  "10.0.6.1000",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "windows.immersivecontrolpanel_10.0.6.1000_neutral_neutral_cw5n1h2txyewy"
+                  },
+                  {
+                      "Name":  "Windows.PrintDialog",
+                      "Version":  "6.2.2.0",
+                      "Publisher":  "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                      "PackageFullName":  "Windows.PrintDialog_6.2.2.0_neutral_neutral_cw5n1h2txyewy"
+                  }
+              ],
+    "WingetListRaw":  "   \b-\b\\\r\n"
+}
