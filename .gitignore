@@ -3,3 +3,4 @@ logs/
 backups/
 # Installer downloaded by tools\tools-installieren.bat
 tools/downloads/
+installed-apps.json

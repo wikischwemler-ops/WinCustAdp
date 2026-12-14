@@ -1,7 +1,16 @@
 {
-  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); versionRegex (nur source url: Regex mit einer Gruppe auf die Adresse, zu der der Link weiterleitet, liefert die neueste Version; ohne ihn wird die Version aus der heruntergeladenen Datei gelesen und erst dann verglichen); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); allowUnsigned (true = .exe ohne Digitalsignatur erlaubt, nur bei source github mit SHA-256-Summe, z. B. eigene Programme); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
+  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); versionRegex (nur source url: Regex mit einer Gruppe auf die Adresse, zu der der Link weiterleitet, liefert die neueste Version; ohne ihn wird die Version aus der heruntergeladenen Datei gelesen und erst dann verglichen); source 'local' (file = Installer liegt neben dieser Datei, kein Download; sha256 = Pruefsumme, Pflicht wenn unsigniert; Version aus der Datei); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); allowUnsigned (true = .exe ohne Digitalsignatur erlaubt, nur bei source github mit SHA-256-Summe, z. B. eigene Programme); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
   "downloadDir": "downloads",
   "tools": [
+    {
+      "name": "7zip",
+      "source": "local",
+      "file": "7z2606-x64.exe",
+      "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+      "displayName": "7-Zip*",
+      "allowUnsigned": true,
+      "installArgs": "/S"
+    },
     {
       "name": "dotnet-desktop-runtime",
       "source": "url",

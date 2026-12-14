@@ -26,6 +26,38 @@ if errorlevel 1 (
   )
 )
 
+
+rem --- Vorab: Programme nach C:\tools kopieren (nur was dort noch fehlt) -------------------
+rem Ordner C:\tools wird angelegt, falls er fehlt. TreeSizeFree, mp3_tag und anydesk werden aus
+rem diesem Ordner dorthin kopiert; vorhandene Dateien werden nie ueberschrieben.
+rem Erst danach startet der JSON-Install. Bei -Pruefen wird nichts kopiert.
+if not defined TARGET set "TARGET=C:\tools"
+set "COPY_PROGS=TreeSizeFree mp3_tag anydesk"
+echo %* | find /i "-Pruefen" >nul
+if errorlevel 1 (
+  if /i not "%TOOLS_DIR:~0,-1%"=="%TARGET%" call :copyprogs
+)
+goto :runps
+
+:copyprogs
+echo.
+echo === Vorbereitung: %TARGET% ===
+if not exist "%TARGET%\" (
+  mkdir "%TARGET%" || (echo FEHLER: %TARGET% konnte nicht angelegt werden. & exit /b 1)
+  echo Ordner %TARGET% angelegt.
+)
+for %%P in (%COPY_PROGS%) do (
+  if not exist "%TOOLS_DIR%%%P\" (
+    echo %%P: Quelle %TOOLS_DIR%%%P fehlt - uebersprungen.
+  ) else (
+    if exist "%TARGET%\%%P\" (set "NEWDIR=") else (set "NEWDIR=1")
+    robocopy "%TOOLS_DIR%%%P" "%TARGET%\%%P" /E /XC /XN /XO /NJH /NJS /NP /NFL /NDL >nul
+    if errorlevel 8 (echo %%P: FEHLER beim Kopieren.) else if defined NEWDIR (echo %%P: nach %TARGET% kopiert.) else (echo %%P: ist schon in %TARGET% - fehlende Dateien ergaenzt, nichts ueberschrieben.)
+  )
+)
+exit /b 0
+
+:runps
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText('%~f0'); $sb=[scriptblock]::Create($t.Substring($t.IndexOf('#PS'+'BEGIN'))); & $sb %*"
 set "RC=%errorlevel%"
 if not defined NOPAUSE pause
@@ -163,8 +195,17 @@ function Invoke-Tool($tool) {
                 $ctx.Available = "$latest"
             }
         }
+    } elseif ($tool.source -eq 'local') {
+        # Installer lies next to this file: no download, installed straight from here.
+        $file = Join-Path $toolsDir $tool.file
+        if (-not (Test-Path -LiteralPath $file)) { Stop-Unreachable "Lokaler Installer fehlt: $file" }
+        $expected = $tool.sha256
+        $fileVer  = [string](Get-Item -LiteralPath $file).VersionInfo.ProductVersion
+        $latest   = ConvertTo-Ver $fileVer
+        $label    = "$fileVer  (lokal: $($tool.file))"
+        $ctx.Available = $fileVer
     } else {
-        throw "Unbekannte source '$($tool.source)' (erlaubt: github, url)."
+        throw "Unbekannte source '$($tool.source)' (erlaubt: github, url, local)."
     }
     Log "Neueste Version: $label"
 
@@ -206,7 +247,11 @@ function Invoke-Tool($tool) {
 
     New-Item -ItemType Directory -Force -Path $dlDir | Out-Null
     $ok = $expected -and (Test-Path -LiteralPath $file) -and ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $expected)
-    if ($ok) {
+    if ($tool.source -eq 'local') {
+        if ($expected -and -not $ok) { throw "SHA-256 des lokalen Installers stimmt nicht (erwartet $expected)." }
+        Log 'Lokaler Installer - kein Download.'
+        if ($ok) { Log 'SHA-256 stimmt.' 'Green' }
+    } elseif ($ok) {
         Log 'Installer liegt schon in tools\downloads und ist unveraendert.'
     } else {
         Log 'Lade herunter ...'
