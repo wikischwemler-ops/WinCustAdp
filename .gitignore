@@ -1,3 +1,5 @@
 # Created by Customize.ps1 on each run
 logs/
 backups/
+# Installer downloaded by tools\tools-installieren.bat
+tools/downloads/

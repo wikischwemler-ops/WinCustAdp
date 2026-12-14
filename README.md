@@ -26,7 +26,7 @@ WinCustAdp/
 ├── scripts/        .ps1-Dateien für alles, was .reg nicht kann
 ├── config/         Listen für die Skripte, z. B. zu entfernende Apps
 ├── manual/         Skripte zum einzelnen Ausführen per Doppelklick (nicht in Customize)
-├── tools/          Hilfen fürs Repo selbst (nicht von Customize.ps1 ausgeführt)
+├── tools/          Hilfen fürs Repo selbst (nicht von Customize.ps1 ausgeführt); tools-installieren.bat + tools.json laden und installieren die Craft-Tools
 ├── .githooks/      Prüfung der Branch-Namen beim Push
 ├── .github/        GitHub-Ruleset für Branch-Namen
 ├── backups/        (automatisch) Registry-Sicherung pro Lauf
@@ -82,6 +82,19 @@ Einrichten: **Doppelklick auf `manual/Opera-StartseiteBeimStart.cmd`**, danach O
 Operas eigene Kacheln (Speed Dial mit Partnerwerbung wie Temu, Booking, OTTO) ganz aus: Die Einstellung `startpage.hide_speeddial` ist geschützt und lässt sich nicht in die Datei `Preferences` schreiben. Gesetzt wurde sie über Operas Einstellungsseite (`chrome.settingsPrivate`, Opera mit `--remote-debugging-port` gestartet).
 
 Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
+
+## Craft-Tools installieren (`tools/`)
+
+**Doppelklick auf `tools/tools-installieren.bat`** lädt von GitHub jeweils das **neueste Release** als Windows-64-Bit-Installer (`windows-x64.msi`) von WordCraft, DeckCraft, VectorCraft und GridCraft (`storytold/…`), prüft die SHA-256-Summe und startet die Installer **nacheinander** (jeder wartet auf den vorigen). Braucht Admin-Rechte und fragt sie selbst an. Schon installierte Tools in gleicher oder neuerer Version werden übersprungen. Die Installer liegen danach in `tools/downloads/` (nicht im Git), die Installationsprotokolle auch.
+
+Die Liste steht in [`tools/tools.json`](tools/tools.json): ein Eintrag pro Tool (`repo`, `asset` als Regex auf den Dateinamen, `installArgs`). Ein neues Tool ist ein neuer Eintrag. Standard ist eine stille Installation (`/qn`); wer den Installationsassistenten sehen will, nimmt `/qn` aus `installArgs` heraus.
+
+```powershell
+tools\tools-installieren.bat -Pruefen                  # nur anzeigen: Version, Größe, installiert ja/nein
+tools\tools-installieren.bat -Nur wordcraft,gridcraft   # nur diese Tools
+```
+
+Die SHA-256-Summe stammt vom GitHub-Release selbst und schützt vor einem beschädigten Download, nicht vor einem manipulierten Release.
 
 ## Apps entfernen
 

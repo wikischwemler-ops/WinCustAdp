@@ -1,0 +1,34 @@
+{
+  "_comment": "Liste fuer tools-installieren.bat. Pro Eintrag: name (Kurzname, auch fuer -Nur), repo (GitHub owner/name), asset (Regex auf den Dateinamen im neuesten Release), displayName (Teil des Namens unter 'Apps & Features', erkennt schon installierte Version), installArgs (Argumente fuer msiexec nach /i datei).",
+  "downloadDir": "downloads",
+  "tools": [
+    {
+      "name": "wordcraft",
+      "repo": "storytold/wordcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "wordcraft",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "deckcraft",
+      "repo": "storytold/deckcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "deckcraft",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "vectorcraft",
+      "repo": "storytold/vectorcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "vectorcraft",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "gridcraft",
+      "repo": "storytold/gridcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "gridcraft",
+      "installArgs": "/qn /norestart"
+    }
+  ]
+}
