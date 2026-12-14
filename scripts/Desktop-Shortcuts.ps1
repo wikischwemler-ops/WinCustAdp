@@ -1,5 +1,6 @@
 <#
-    Creates desktop icons for Opera, GridCraft, WordCraft and DeckCraft if they are missing.
+    Creates desktop icons for Opera, GridCraft, WordCraft and DeckCraft if they are missing,
+    plus Herunterfahren.bat and Neustart.bat (shutdown /s or /r /t 0 /f, act immediately).
     A shortcut that already points to the program (any name, desktop of the user
     or of all users) counts; existing shortcuts are never changed. The start page
     arguments of Opera are set by manual\Opera-StartseiteBeimStart.ps1.
@@ -45,5 +46,19 @@ foreach ($a in $Apps) {
         $lnk.IconLocation     = "$exe,0"
         $lnk.Save()
         Write-Host "  ${name}: icon created: $path"
+    }
+}
+
+# --- Shutdown / restart: take effect immediately, no countdown, no confirmation ----
+$Bats = @(
+    @{ File = 'Herunterfahren.bat'; Cmd = 'shutdown /s /t 0 /f' }
+    @{ File = 'Neustart.bat';       Cmd = 'shutdown /r /t 0 /f' }
+)
+foreach ($b in $Bats) {
+    $path = Join-Path $desktop $b.File
+    if (Test-Path $path) { Write-Host "  $($b.File): already on the desktop."; continue }
+    if ($PSCmdlet.ShouldProcess($path, "Create $($b.File)")) {
+        Set-Content -LiteralPath $path -Value "@echo off`r`n$($b.Cmd)" -Encoding Ascii
+        Write-Host "  $($b.File): created: $path"
     }
 }
