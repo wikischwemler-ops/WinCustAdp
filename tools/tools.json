@@ -1,7 +1,17 @@
 {
-  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
+  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); versionRegex (nur source url: Regex mit einer Gruppe auf die Adresse, zu der der Link weiterleitet, liefert die neueste Version; ohne ihn wird die Version aus der heruntergeladenen Datei gelesen und erst dann verglichen); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); allowUnsigned (true = .exe ohne Digitalsignatur erlaubt, nur bei source github mit SHA-256-Summe, z. B. eigene Programme); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
   "downloadDir": "downloads",
   "tools": [
+    {
+      "name": "dotnet-desktop-runtime",
+      "source": "url",
+      "url": "https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe",
+      "fileName": "windowsdesktop-runtime-win-x64.exe",
+      "displayName": "Microsoft Windows Desktop Runtime 10*",
+      "versionRegex": "WindowsDesktop/(\\d+\\.\\d+\\.\\d+)/",
+      "signer": "\\.NET|Microsoft",
+      "installArgs": "/install /quiet /norestart"
+    },
     {
       "name": "git",
       "source": "github",
@@ -9,6 +19,14 @@
       "asset": "^Git-[\\d.]+-64-bit\\.exe$",
       "displayName": "Git",
       "installArgs": "/VERYSILENT /NORESTART /NOCANCEL /SP-"
+    },
+    {
+      "name": "gitextensions",
+      "source": "github",
+      "repo": "gitextensions/gitextensions",
+      "asset": "^GitExtensions-x64-.*\\.msi$",
+      "displayName": "Git Extensions*",
+      "installArgs": "/qn /norestart"
     },
     {
       "name": "notepad++",
@@ -24,9 +42,26 @@
       "url": "https://net.geo.opera.com/opera/stable/windows",
       "fileName": "OperaSetup.exe",
       "displayName": "Opera*",
-      "skipIfInstalled": true,
       "signer": "Opera",
       "installArgs": "/silent /launchopera=0 /setdefaultbrowser=0 /desktopshortcut=0 /pintotaskbar=0 /allusers=0"
+    },
+    {
+      "name": "screencraft",
+      "source": "github",
+      "repo": "wikischwemler-ops/ScreenCraft",
+      "asset": "^ScreenCraft-Setup-[\\d.]+\\.exe$",
+      "displayName": "ScreenCraft",
+      "allowUnsigned": true,
+      "installArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
+    },
+    {
+      "name": "ytmpxloader",
+      "source": "github",
+      "repo": "wikischwemler-ops/YtMpXLoader",
+      "asset": "^YT-MPx-Loader-Setup-[\\d.]+\\.exe$",
+      "displayName": "YT MPx Loader",
+      "allowUnsigned": true,
+      "installArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
     },
     {
       "name": "wordcraft",
