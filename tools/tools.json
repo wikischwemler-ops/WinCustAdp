@@ -59,6 +59,14 @@
       "asset": "-windows-x64\\.msi$",
       "displayName": "*gridcraft*",
       "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "pdfcraft",
+      "source": "github",
+      "repo": "storytold/pdfcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*pdfcraft*",
+      "installArgs": "/qn /norestart"
     }
   ]
 }
