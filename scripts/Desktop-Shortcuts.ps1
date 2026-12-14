@@ -53,6 +53,16 @@ foreach ($a in $Apps) {
 $Bats = @(
     @{ File = 'Herunterfahren.bat'; Cmd = 'shutdown /s /t 0 /f' }
     @{ File = 'Neustart.bat';       Cmd = 'shutdown /r /t 0 /f' }
+    # Opera history: closes Opera, deletes only the history files of the Opera Stable profile.
+    # Kept: bookmarks, saved passwords/logins, cookies, extensions, open tabs (Sessions), favicons.
+    @{ File = 'Opera-Verlauf-loeschen.bat'; Cmd = @(
+        'taskkill /f /im opera.exe >nul 2>&1'
+        'timeout /t 2 /nobreak >nul'
+        'set "P=%APPDATA%\Opera Software\Opera Stable\Default"'
+        'for %%F in ("History" "History-journal" "Visited Links" "Top Sites" "Top Sites-journal" "Network Action Predictor" "Network Action Predictor-journal" "Shortcuts" "Shortcuts-journal") do del /f /q "%P%\%%~F" 2>nul'
+        'echo Opera-Verlauf geloescht ^(Lesezeichen, Passwoerter und Logins bleiben^).'
+        'timeout /t 3 >nul'
+    ) -join "`r`n" }
 )
 foreach ($b in $Bats) {
     $path = Join-Path $desktop $b.File
