@@ -16,8 +16,8 @@
     Undo: powercfg /import "<backups\power-....pow>" and activate it with powercfg /setactive <guid>,
     or switch the plan in Settings > System > Power.
 
-    Needs admin rights (_Run.ps1 starts it elevated).
-    Standalone: .\manual\Power-MaxPerformance.ps1 -WhatIf
+    Runs automatically in Customize.cmd (elevated); single use: manual\<name>.cmd.
+    Standalone: .\scripts\Power-MaxPerformance.ps1 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()

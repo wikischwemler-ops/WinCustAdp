@@ -9,8 +9,8 @@
     Undo (needed if you use VirtualBox with USB devices):
         sc.exe config VBoxUSBMon start= demand
 
-    Needs admin rights (_Run.ps1 starts it elevated).
-    Standalone: .\manual\Usb-VBoxUSBMon-Off.ps1 -WhatIf
+    Runs automatically in Customize.cmd (elevated); single use: manual\<name>.cmd.
+    Standalone: .\scripts\Usb-VBoxUSBMon-Off.ps1 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()
