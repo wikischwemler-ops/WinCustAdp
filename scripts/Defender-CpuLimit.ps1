@@ -1,7 +1,7 @@
 <#
     Limits how much CPU Microsoft Defender uses for scans:
 
-    - average scan load at most 20 % (ScanAvgCPULoadFactor)
+    - average scan load at most 10 % (ScanAvgCPULoadFactor)
     - scan threads run with low priority (EnableLowCpuPriority)
     - scheduled scans only when the PC is idle (ScanOnlyIfIdleEnabled)
 
@@ -15,7 +15,7 @@
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [ValidateRange(5, 100)][int]$MaxCpuPercent = 20
+    [ValidateRange(5, 100)][int]$MaxCpuPercent = 10
 )
 
 $ErrorActionPreference = 'Stop'

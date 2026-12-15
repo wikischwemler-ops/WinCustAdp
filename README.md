@@ -27,7 +27,7 @@ WinCustAdp/
 ├── config/         Listen für die Skripte, z. B. zu entfernende Apps
 ├── live-hintergrund/ Animierter Desktop-Hintergrund und Sperrbildschirm-Bild
 ├── manual/         Skripte zum einzelnen Ausführen per Doppelklick (nicht in Customize)
-├── tools/          Hilfen fürs Repo selbst (nicht von Customize.ps1 ausgeführt)
+├── tools/          Hilfen fürs Repo selbst (nicht von Customize.ps1 ausgeführt); tools-installieren.bat + tools.json laden und installieren Git, Notepad++, Opera und die Craft-Tools
 ├── .githooks/      Prüfung der Branch-Namen beim Push
 ├── .github/        GitHub-Ruleset für Branch-Namen
 ├── backups/        (automatisch) Registry-Sicherung pro Lauf
@@ -74,6 +74,8 @@ Cookie-Banner werden nur ausgeblendet, nichts wird akzeptiert. Funktioniert eine
 
 ## Eigene Startseite für Opera (`opera-startseite/`)
 
+![Eigene Opera-Startseite mit Platinen-Hintergrund, Uhr, Suche und Kacheln](docs/images/opera-startseite.png)
+
 Neuer Tab ohne Werbung: Uhr, Google-Suche (Adressen wie `192.168.0.1` öffnen direkt) und deine Kacheln in Gruppen; bei Geräten im Heimnetz zeigt ein Punkt, ob sie erreichbar sind.
 
 Unten auf der Seite löscht **🧹 Verlauf löschen** (nach einer Rückfrage) den ganzen Browserverlauf, also die Liste HISTORY in der Adressleiste. Anmeldungen und Cookies bleiben. Die Google-Suchvorschläge beim Tippen (SUGGESTIONS) schaltet `manual/Opera-Startseite.cmd` ab (`search.suggest_enabled`).
@@ -85,17 +87,28 @@ Operas eigene Kacheln (Speed Dial mit Partnerwerbung wie Temu, Booking, OTTO) ga
 Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
 
 ## Live-Hintergrund (`live-hintergrund/`)
-
 ![Animierter Elektronik-Hintergrund: Chip mit leuchtenden Leiterbahnen](docs/images/live-hintergrund.png)
-
 *Animierter Desktop-Hintergrund: Lichtimpulse laufen vom Chip nach außen.*
-
 - **An:** Doppelklick auf `manual/Live-Hintergrund.cmd`. Ein randloses Chrome-Fenster zeigt `live-hintergrund/index.html` hinter den Desktop-Symbolen. Nur Hauptbildschirm, braucht Google Chrome, sonst nichts zu installieren.
 - **Aus:** `manual/Live-Hintergrund-Aus.cmd` stellt das normale Hintergrundbild wieder her.
 - **Sperrbildschirm:** `manual/Sperrbildschirm.cmd` setzt `live-hintergrund/hintergrund.png` (2560×1440) als Standbild; Windows erlaubt dort keine Animation. Das vorherige Bild wird nicht gesichert; ändern unter Einstellungen › Personalisierung › Sperrbildschirm.
-
 Nach einer Neuanmeldung neu starten (kein Autostart). Das Chrome-Fenster läuft dauerhaft mit und braucht etwas Leistung.
+## Opera-Einstellungen und Kacheln zwischen PCs abgleichen (`manual/`)
+Das Repo ist die Quelle: Auf dem Referenz-PC liest `manual/Opera-Export.cmd` aus Opera die **Speed-Dial-Kacheln** ([`config/opera-speeddial.json`](config/opera-speeddial.json)), die **Lesezeichenleiste** ([`config/opera-bookmarks.json`](config/opera-bookmarks.json)) und einige Startseiten-/Adressleisten-Einstellungen ([`config/opera-prefs.json`](config/opera-prefs.json)), zeigt die Änderungen und fragt, ob sie auf den aktuellen Branch committet und gepusht werden (nie auf `main`). Opera darf dabei offen bleiben. Auf dem anderen PC holt `manual/Opera-Sync-Import.cmd` den Stand per `git pull` und fügt fehlende Kacheln, Lesezeichen und Einstellungen in Opera ein. Dazu fragt es, ob Opera geschlossen werden darf (Tabs kommen wieder), sichert die Profildateien (`*.wincustadp.bak`) und löscht nichts. `Opera-Sync-Import.cmd replace` setzt die Kacheln genau in der Reihenfolge der Liste (eigene Zusatzkacheln stehen dahinter). Beide brauchen Python (installiert `cryptography` bei Bedarf), keine Admin-Rechte.
+Nicht enthalten: Passwörter, Cookies, Anmeldungen, Verlauf, Tokens, Erweiterungsdaten. Partnerwerbe-Kacheln werden nicht exportiert. Startseite und Neuer Tab (`Secure Preferences`) lassen sich nicht sauber schreiben und kommen weiter über die Verknüpfungs-Skripte (`Opera-Google-Start.ps1`, `Opera-StartseiteBeimStart.cmd`).
+Grenzen: Der Abgleich läuft nur in eine Richtung (Referenz-PC → Repo → anderer PC) und nur auf Knopfdruck. Löschungen und Änderungen am Zielrechner wandern nicht zurück. Für echten Dauer-Abgleich in beide Richtungen ist **Opera Sync** (Opera-Konto, Einstellungen → Synchronisierung) die richtige Lösung für Lesezeichen und Speed Dial; das Repo-Skript ergänzt das nur für Dinge, die Opera Sync nicht liefert (Werbe-Aus-Einstellungen, eigene Startseite, reproduzierbare Einrichtung auf einem frischen PC).
+## Tools installieren (`tools/`)
+**Doppelklick auf `tools/tools-installieren.bat`** lädt die Tools aus [`tools/tools.json`](tools/tools.json) und startet die Installer **nacheinander** (jeder wartet auf den vorigen): 7-Zip, .NET-Desktop-Runtime, Git, Git Extensions, Notepad++, Opera, ScreenCraft, YT MPx Loader sowie WordCraft, DeckCraft, VectorCraft, GridCraft und PDFCraft (`storytold/…`). Von GitHub kommt jeweils das **neueste Release** als Windows-64-Bit-Installer, sonst die offizielle Download-Adresse. Geprüft wird die SHA-256-Summe des Releases, bei `.exe`-Installern zusätzlich die Digitalsignatur (eigene Programme ohne Signatur nur mit geprüfter SHA-256-Summe). Braucht Admin-Rechte und fragt sie selbst an. Die Installer liegen danach in `tools/downloads/` (nicht im Git), die Installationsprotokolle auch.
+**Logik je Tool:** nicht installiert → installieren; gleiche (oder neuere) Version installiert → nichts tun; neuere Version verfügbar → aktualisieren. Bei festen Adressen ohne Versionsangabe (z. B. Opera) wird die Version aus der heruntergeladenen Datei gelesen und erst dann verglichen.
+**Ein Tool bricht die Reihe nie ab.** Ist ein Link **nicht erreichbar** (kein Netz, Seite weg, GitHub-Anfragelimit, Download bricht ab), wird das Tool **übersprungen – kein Fehler**. Echte Probleme (falsche SHA-256-Summe, ungültige Signatur, Installer scheitert oder braucht länger als `timeoutMinutes`, Standard 20) werden als Fehler gemeldet, die Reihe geht trotzdem weiter. Am Ende steht ein **HTML-Bericht** in `logs/tools-installieren-<Datum>.html` (Ergebnis je Tool, Versionen, Protokoll), der sich im Browser öffnet. Der Rückgabewert ist nur bei echten Fehlern ungleich 0. GitHub erlaubt ohne Anmeldung 60 Abfragen pro Stunde (ein Lauf braucht etwa 12); mit der Umgebungsvariable `GITHUB_TOKEN` sind es 5000.
+Ein Eintrag in `tools.json` hat `source` (`github` mit `repo` und `asset` als Regex auf den Dateinamen, oder `url`), `installArgs` und `displayName` (erkennt die installierte Version). Ein neues Tool ist ein neuer Eintrag, die Beschreibung aller Felder steht in der Datei. Standard ist eine stille Installation (`/qn` bei `.msi`); wer den Installationsassistenten sehen will, nimmt die Argumente aus `installArgs` heraus.
+```powershell
+tools\tools-installieren.bat -Pruefen                  # nur anzeigen: Version, Größe, installiert ja/nein
+tools\tools-installieren.bat -Nur wordcraft,gridcraft   # nur diese Tools
+```
+Fremde Programme liegen nicht im Repo. Wer TreeSizeFree, mp3_tag und AnyDesk mit nach `C:\tools` kopieren lassen will, legt sie selbst als Ordner `TreeSizeFree`, `mp3_tag` und `anydesk` in `tools/` (nicht im Git); fehlen sie, wird der Schritt übersprungen.
 
+Die SHA-256-Summe stammt vom GitHub-Release selbst und schützt vor einem beschädigten Download, nicht vor einem manipulierten Release.
 ## Apps entfernen
 
 `scripts/Apps-Remove.ps1` entfernt alle Apps aus [`config/apps-remove.json`](config/apps-remove.json) – für alle Benutzer und aus dem Windows-Abbild, damit sie für neue Benutzer nicht wiederkommen. Nicht installierte Apps werden übersprungen.
@@ -115,8 +128,11 @@ Entfernte Apps lassen sich über den Microsoft Store neu installieren.
 `Customize.cmd` ist die Ein-Klick-Lösung nach einer Neuinstallation: Registry, Apps entfernen und zusätzlich
 
 - `Usb-VBoxUSBMon-Off.ps1`: VirtualBox-USB-Filtertreiber aus (Maus-/Tastaturverzögerung),
-- `Defender-CpuLimit.ps1`: Defender-Scans höchstens 20 % CPU, niedrige Priorität, nur im Leerlauf,
+- `Defender-CpuLimit.ps1`: Defender-Scans höchstens 10 % CPU, niedrige Priorität, nur im Leerlauf,
 - `Power-MaxPerformance.ps1`: am Netzteil maximale Leistung, kein Standby, USB und Geräte nie abschalten.
+- `Desktop-Shortcuts.ps1`: Desktop-Symbole für Opera, GridCraft, WordCraft, DeckCraft, ScreenCraft (nur wenn installiert und noch keins da ist) sowie `Herunterfahren.bat`, `Neustart.bat` und `Opera-Verlauf-loeschen.bat`,
+- `Opera-Google-Start.ps1`: Opera startet mit google.de und kopiert die Erweiterung `opera-google-newtab` nach `C:\tools` (jeder neue Tab soll google.de öffnen; `--load-extension` ist in einem Testprofil nicht angesprungen, also nach dem Opera-Neustart prüfen),
+- `Search-CpuLimit.ps1`: Windows-Suche (SearchIndexer, SearchProtocolHost, SearchFilterHost) hart auf 5 % CPU begrenzt (Startup-Task mit Job-Object, Kopie in `%ProgramData%\WinCustAdp`) plus Idle-CPU- und sehr niedrige I/O-Priorität,
 
 Die Skripte in `manual/` (Edge entfernen, Opera-Startseite …) bleiben bewusst einzeln, weil sie von Vorbedingungen abhängen.
 
@@ -130,11 +146,15 @@ Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppe
 | `Apps-Remove.cmd` | Entfernt die Apps aus `config/apps-remove.json` – wie in Customize, nur einzeln. |
 | `Usb-VBoxUSBMon-Off.cmd` | Schaltet den VirtualBox-USB-Filtertreiber `VBoxUSBMon` ab (Starttyp „deaktiviert“, Treiber wird gestoppt). Der Filter sitzt im Weg jedes USB-Geräts und kann Maus, Tastatur oder Headset verzögern, auch wenn VirtualBox nicht läuft. Nicht nutzen, wenn du USB-Geräte in VirtualBox brauchst; rückgängig: `sc.exe config VBoxUSBMon start= demand`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Power-MaxPerformance.cmd` | Alles auf maximale Leistung am Netzteil: Energiesparplan „Ultimativ“ (sonst „Höchstleistung“), CPU 100 %, Boost aggressiv, kein Standby/Ruhezustand, Display und Festplatte gehen nie aus, Deckel zu = nichts, USB-Energiesparen und PCIe-Link-Sparen aus, WLAN auf Höchstleistung, bei allen Geräten „Computer darf Gerät ausschalten“ aus. Nur Netzbetrieb (Akku bleibt unverändert), Sicherung des alten Plans in `backups/`. Mehr Wärme und Lüfterlärm. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
-| `Defender-CpuLimit.cmd` | Begrenzt Defender-Scans auf 20 % CPU, niedrige Priorität, nur im Leerlauf. Der Echtzeitschutz bleibt unverändert. Rückgängig: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority $false`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Live-Hintergrund.cmd` / `Live-Hintergrund-Aus.cmd` | Animierten Desktop-Hintergrund starten / beenden. Ohne Admin-Rechte. |
 | `Sperrbildschirm.cmd` | Elektronik-Bild als Sperrbildschirm setzen. Ohne Admin-Rechte. |
+| `Defender-CpuLimit.cmd` | Begrenzt Defender-Scans auf 10 % CPU, niedrige Priorität, nur im Leerlauf. Der Echtzeitschutz bleibt unverändert. Rückgängig: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority $false`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
+| `Search-CpuLimit.cmd` | Begrenzt die Windows-Suche hart auf 5 % CPU (Job-Object-Cap per Startup-Task `WinCustAdp-SearchCpuCap`) und setzt Idle-/I/O-Priorität per Image File Execution Options. Der Index dauert dadurch länger. Rückgängig: Task löschen und die `PerfOptions`-Schlüssel der drei Search-EXEs entfernen. Läuft auch automatisch in `Customize.cmd`. |
+| `Avira-Remove.cmd` | Deinstalliert alle Avira-Produkte, damit nur Microsoft Defender schützt, und prüft danach, dass der Defender-Echtzeitschutz an ist. Läuft **nicht** in `Customize.cmd`. |
 | `Start-AppList.cmd` | Startmenü nur mit schlichter App-Liste (ohne Kategorien, „Zuletzt hinzugefügt“, Empfehlungen); lädt das Startmenü sofort neu. Ohne Admin-Rechte. |
 | `Opera-Startseite.cmd` | Opera-Startseite ohne Werbung, nur eigene Kacheln: verschiebt Partner-Kacheln (Booking, Temu, OTTO, TUI, AliExpress …) in den Papierkorb, damit Opera sie nicht wieder anlegt, schaltet Werbebenachrichtigungen, Vorschläge, Shopping-Deals und „akzeptable Werbung“ ab und legt die Kacheln aus [`config/opera-speeddial.json`](config/opera-speeddial.json) in dieser Reihenfolge an (selbst angelegte bleiben dahinter). Schließt und startet Opera neu, braucht Python (installiert `cryptography` bei Bedarf). Ohne Admin-Rechte. |
+| `WSL-Setup.cmd` | Richtet WSL 2 mit Ubuntu unter `D:\WSL\Ubuntu` ein: Windows-Funktionen, WSL, Ubuntu, Linux-Benutzer (Name = Windows-Benutzer klein), `/etc/wsl.conf`, Paket-Update und Grundwerkzeuge (git, curl, build-essential). Braucht es einen Neustart, läuft das Skript nach der nächsten Anmeldung von selbst weiter. Das Linux-Passwort tippst du direkt in Linux ein; das Skript sieht und speichert es nicht. Mehrfach startbar: Erledigtes wird übersprungen. Optionen: `-LinuxUser name`, `-InstallPath D:\…`, `-SpeicherGB 8 -Prozessoren 4` (schreibt `.wslconfig`), `-SudoOhnePasswort`. Protokoll: `D:\WSL\WSL_einrichten.log`. |
+| `Router-USB-FTP.cmd` | Legt die USB-Sticks am D-Link-Router (FTP, `192.168.0.1`) als Netzwerkadresse *Router-USB* unter „Dieser PC“ an und öffnet sie. Kennwort fragt der Explorer beim ersten Öffnen („Kennwort speichern“ anhaken); im Skript steht keins. Den Benutzernamen fragt das Skript ab oder nimmt ihn per `Router-USB-FTP.cmd -User Name`. Ohne Admin-Rechte. SAMBA (SMB1) ist am Router aus. |
 
 **Edge erst am Ende entfernen:** Nach einer Neuinstallation ist Edge der einzige Weg, einen anderen Browser herunterzuladen. `Edge-Remove` bricht deshalb ab, solange kein anderer Browser installiert ist. Reihenfolge: anderen Browser installieren, dann `Edge-Remove.cmd`. Bringt ein großes Windows-Update Edge zurück, einfach erneut ausführen.
 
