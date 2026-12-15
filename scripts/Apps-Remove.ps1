@@ -35,7 +35,24 @@ function Test-AlreadyGone($ErrorRecord) {
 $names = @((Get-Content -Path $ConfigPath -Raw | ConvertFrom-Json).remove)
 Write-Host "  Apps to remove: $($names.Count) (from $ConfigPath)"
 
-$provisioned = @(Get-AppxProvisionedPackage -Online)
+# Get-AppxProvisionedPackage can fail with "Zugriff verweigert" even when elevated;
+# fall back to dism.exe, which works.
+$useDism = $false
+try {
+    $provisioned = @(Get-AppxProvisionedPackage -Online)
+} catch {
+    Write-Host "  Get-AppxProvisionedPackage failed ($($_.Exception.Message.Trim())), using dism.exe" -ForegroundColor Yellow
+    $useDism = $true
+    $provisioned = @()
+    $dn = $null
+    foreach ($line in (dism.exe /online /get-provisionedappxpackages /English)) {
+        if ($line -match '^\s*DisplayName\s*:\s*(.+)$') { $dn = $Matches[1].Trim() }
+        elseif ($line -match '^\s*PackageName\s*:\s*(.+)$' -and $dn) {
+            $provisioned += [pscustomobject]@{ DisplayName = $dn; PackageName = $Matches[1].Trim() }
+            $dn = $null
+        }
+    }
+}
 $failed = New-Object System.Collections.Generic.List[string]
 
 foreach ($name in $names) {
@@ -59,7 +76,12 @@ foreach ($name in $names) {
             if ($t.Kind -eq 'app') {
                 Remove-AppxPackage -Package $t.Id -AllUsers
             } else {
-                Remove-AppxProvisionedPackage -Online -PackageName $t.Id | Out-Null
+                if ($useDism) {
+                    $out = dism.exe /online /remove-provisionedappxpackage /PackageName:$($t.Id) /English
+                    if ($LASTEXITCODE -ne 0) { throw ($out -join ' ') }
+                } else {
+                    Remove-AppxProvisionedPackage -Online -PackageName $t.Id | Out-Null
+                }
             }
             $removed++
         } catch {

@@ -1,3 +1,12 @@
 # Created by Customize.ps1 on each run
 logs/
 backups/
+# Installer downloaded by tools\tools-installieren.bat
+tools/downloads/
+installed-apps.json
+# Programs copied to C:\tools by tools\tools-installieren.bat (third party, not redistributed)
+tools/TreeSizeFree/
+tools/mp3_tag/
+tools/anydesk/
+tools/*.exe
+tools/*.msi

@@ -1,0 +1,116 @@
+{
+  "_comment": "Liste fuer tools-installieren.bat, Reihenfolge wie hier. Pro Eintrag: name (Kurzname, auch fuer -Nur); source 'github' (repo + asset = Regex auf den Dateinamen im neuesten Release) oder 'url' (url = feste Download-Adresse, fileName); installArgs (bei .msi nach 'msiexec /i datei', sonst Argumente der .exe); displayName (Name unter 'Apps & Features', Platzhalter * erlaubt, erkennt schon installierte Version); versionRegex (nur source url: Regex mit einer Gruppe auf die Adresse, zu der der Link weiterleitet, liefert die neueste Version; ohne ihn wird die Version aus der heruntergeladenen Datei gelesen und erst dann verglichen); source 'local' (file = Installer liegt neben dieser Datei, kein Download; sha256 = Pruefsumme, Pflicht wenn unsigniert; Version aus der Datei); skipIfInstalled (true = nie aktualisieren, wenn schon da, z. B. wenn sich das Programm selbst aktualisiert); signer (Regex, den der Herausgeber der Digitalsignatur erfuellen muss, nur .exe); allowUnsigned (true = .exe ohne Digitalsignatur erlaubt, nur bei source github mit SHA-256-Summe, z. B. eigene Programme); timeoutMinutes (Standard 20). Ein Fehler bei einem Tool bricht die Reihe nie ab.",
+  "downloadDir": "downloads",
+  "tools": [
+    {
+      "name": "7zip",
+      "source": "github",
+      "repo": "ip7z/7zip",
+      "asset": "^7z\\d+-x64\\.exe$",
+      "displayName": "7-Zip*",
+      "allowUnsigned": true,
+      "installArgs": "/S"
+    },
+    {
+      "name": "dotnet-desktop-runtime",
+      "source": "url",
+      "url": "https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe",
+      "fileName": "windowsdesktop-runtime-win-x64.exe",
+      "displayName": "Microsoft Windows Desktop Runtime 10*",
+      "versionRegex": "WindowsDesktop/(\\d+\\.\\d+\\.\\d+)/",
+      "signer": "\\.NET|Microsoft",
+      "installArgs": "/install /quiet /norestart"
+    },
+    {
+      "name": "git",
+      "source": "github",
+      "repo": "git-for-windows/git",
+      "asset": "^Git-[\\d.]+-64-bit\\.exe$",
+      "displayName": "Git",
+      "installArgs": "/VERYSILENT /NORESTART /NOCANCEL /SP-"
+    },
+    {
+      "name": "gitextensions",
+      "source": "github",
+      "repo": "gitextensions/gitextensions",
+      "asset": "^GitExtensions-x64-.*\\.msi$",
+      "displayName": "Git Extensions*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "notepad++",
+      "source": "github",
+      "repo": "notepad-plus-plus/notepad-plus-plus",
+      "asset": "\\.Installer\\.x64\\.msi$",
+      "displayName": "Notepad++*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "opera",
+      "source": "url",
+      "url": "https://net.geo.opera.com/opera/stable/windows",
+      "fileName": "OperaSetup.exe",
+      "displayName": "Opera*",
+      "signer": "Opera",
+      "installArgs": "/silent /launchopera=0 /setdefaultbrowser=0 /desktopshortcut=0 /pintotaskbar=0 /allusers=0"
+    },
+    {
+      "name": "screencraft",
+      "source": "github",
+      "repo": "wikischwemler-ops/ScreenCraft",
+      "asset": "^ScreenCraft-Setup-[\\d.]+\\.exe$",
+      "displayName": "ScreenCraft",
+      "allowUnsigned": true,
+      "installArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
+    },
+    {
+      "name": "ytmpxloader",
+      "source": "github",
+      "repo": "wikischwemler-ops/YtMpXLoader",
+      "asset": "^YT-MPx-Loader-Setup-[\\d.]+\\.exe$",
+      "displayName": "YT MPx Loader",
+      "allowUnsigned": true,
+      "installArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-"
+    },
+    {
+      "name": "wordcraft",
+      "source": "github",
+      "repo": "storytold/wordcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*wordcraft*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "deckcraft",
+      "source": "github",
+      "repo": "storytold/deckcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*deckcraft*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "vectorcraft",
+      "source": "github",
+      "repo": "storytold/vectorcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*vectorcraft*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "gridcraft",
+      "source": "github",
+      "repo": "storytold/gridcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*gridcraft*",
+      "installArgs": "/qn /norestart"
+    },
+    {
+      "name": "pdfcraft",
+      "source": "github",
+      "repo": "storytold/pdfcraft",
+      "asset": "-windows-x64\\.msi$",
+      "displayName": "*pdfcraft*",
+      "installArgs": "/qn /norestart"
+    }
+  ]
+}
