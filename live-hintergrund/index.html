@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektronik Live-Hintergrund</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse 70% 75% at 50% 50%, #0E1728 0%, #080D18 55%, #04070D 100%);background-color:#05080F}
+svg{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.acc-s{stroke:var(--a)}
+.acc-f{fill:var(--a)}
+.pulse{stroke-dasharray:70 2200;animation:flow 7s linear infinite}
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-2270}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none;stroke-dashoffset:-320}}
+</style>
+</head>
+<body style="--a: #2EE6C5">
+<svg viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#8FA3C0" fill-opacity="0.10"/></pattern>
+<pattern id="dieGrid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" class="acc-s" stroke-opacity="0.10" stroke-width="1"/></pattern>
+<linearGradient id="pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151E31"/><stop offset="1" stop-color="#0A0F1A"/></linearGradient>
+<linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121C30"/><stop offset="1" stop-color="#070B14"/></linearGradient>
+<filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<rect x="-2000" y="-2000" width="6560" height="5440" fill="url(#dots)"/>
+<g fill="none" stroke="#6F86A8" stroke-opacity="0.13" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path id="inner"/><path id="innerPads" stroke-width="2"/>
+</g>
+<rect x="1040" y="480" width="480" height="480" rx="60" class="acc-f" fill-opacity="0.10" filter="url(#soft)"/>
+<g fill="none" class="acc-s" stroke-linejoin="round" stroke-linecap="round">
+<path class="top" stroke-width="7" stroke-opacity="0.35" filter="url(#glow)"/>
+<path class="top" stroke-width="3" stroke-opacity="0.85"/>
+<path class="top pulse" stroke-width="4" stroke-opacity="0.9" style="stroke:#FFFFFF"/>
+<path id="vias" stroke-width="3"/>
+</g>
+<path id="holes" fill="#05080F"/>
+<path id="pads" fill="#B9C6DA" fill-opacity="0.55"/>
+<path id="smd" fill="#1B2438" stroke="#2C3955" stroke-width="1"/>
+<path id="pins" fill="#AEBBD0" fill-opacity="0.75"/>
+<rect x="1090" y="530" width="380" height="380" rx="18" fill="url(#pkg)" stroke="#2A3653" stroke-width="2"/>
+<rect x="1100" y="540" width="360" height="360" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+<circle cx="1122" cy="562" r="7" fill="#05080F" stroke="#2A3653" stroke-width="1.5"/>
+<rect x="1170" y="610" width="220" height="220" rx="8" fill="url(#die)" class="acc-s" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="1170" y="610" width="220" height="220" rx="8" fill="url(#dieGrid)"/>
+<text x="1280" y="722" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="44" letter-spacing="8" fill="#E8EEF8">CORE</text>
+<text x="1280" y="758" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" letter-spacing="3" class="acc-f" fill-opacity="0.9">X1 · 3 nm</text>
+<text x="1110" y="890" font-family="'JetBrains Mono', monospace" font-size="12" letter-spacing="1" fill="#8FA3C0" fill-opacity="0.6">U1</text>
+<g font-family="'JetBrains Mono', monospace" font-size="13" letter-spacing="1" fill="#C9D6EA" fill-opacity="0.32">
+<text x="1035" y="460">C1</text><text x="1495" y="460">C4</text><text x="1035" y="1000">C7</text><text x="1495" y="1000">C10</text>
+</g>
+<g fill="none" stroke="#C9D6EA" stroke-opacity="0.35" stroke-width="2">
+<circle cx="90" cy="90" r="18"/><circle cx="2470" cy="90" r="18"/><circle cx="90" cy="1350" r="18"/>
+</g>
+<g fill="#C9D6EA" fill-opacity="0.45">
+<circle cx="90" cy="90" r="6"/><circle cx="2470" cy="90" r="6"/><circle cx="90" cy="1350" r="6"/>
+</g>
+<g font-family="'JetBrains Mono', monospace" fill="#C9D6EA">
+<text x="2470" y="1338" text-anchor="end" font-size="18" letter-spacing="6" fill-opacity="0.38">MAINBOARD</text>
+<text x="2470" y="1366" text-anchor="end" font-size="13" letter-spacing="4" class="acc-f" fill-opacity="0.6">REV 2.6 · 4 LAYER · 1.6 MM</text>
+</g>
+</svg>
+<script>
+function build(seed) {
+  let s = ((seed * 2654435761) >>> 0) || 1;
+  const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const f = (n) => Math.round(n * 10) / 10;
+  const P = (x, y) => f(x) + ' ' + f(y);
+  const ring = (x, y, rad) => 'M' + P(x - rad, y) + 'a' + rad + ' ' + rad + ' 0 1 0 ' + (2 * rad) + ' 0a' + rad + ' ' + rad + ' 0 1 0 ' + (-2 * rad) + ' 0';
+  const rect = (x0, y0, x1, y1) => 'M' + P(Math.min(x0, x1), Math.min(y0, y1)) + 'H' + f(Math.max(x0, x1)) + 'V' + f(Math.max(y0, y1)) + 'H' + f(Math.min(x0, x1)) + 'Z';
+  const W = 2560, H = 1440, CX = 1280, CY = 720;
+  const half = 190, n = 12, pitch = 26, sp = 30, pinL = 22, k0 = 36;
+  let top = '', pins = '', vias = '', holes = '', pads = '', smd = '';
+  const sides = [
+    { u: [-1, 0], v: [0, 1], lim: CX, h: true },
+    { u: [1, 0], v: [0, 1], lim: W - CX, h: true },
+    { u: [0, -1], v: [1, 0], lim: CY, h: false },
+    { u: [0, 1], v: [1, 0], lim: H - CY, h: false }
+  ];
+  sides.forEach((sd) => {
+    const pt = (sv, vv) => [CX + sd.u[0] * sv + sd.v[0] * vv, CY + sd.u[1] * sv + sd.v[1] * vv];
+    for (let i = 0; i < n; i++) {
+      const o = i - (n - 1) / 2, a = Math.abs(o), sg = Math.sign(o);
+      const v0 = o * pitch;
+      const q0 = pt(half, v0 - 5), q1 = pt(half + pinL, v0 + 5);
+      pins += rect(q0[0], q0[1], q1[0], q1[1]);
+      const s1 = half + pinL + k0;
+      const s2 = s1 + a * sp, v2 = v0 + sg * a * sp;
+      const len = sd.h ? 460 - a * 60 + r() * 12 : 20 + (5.5 - a) * 44 + r() * 4;
+      const s3 = s2 + len;
+      const d = sd.h ? 80 + a * 20 : 40 + a * 16;
+      const s4 = s3 + d, v4 = v2 + sg * d;
+      const fin = Math.max(10, Math.min(sd.h ? 100 + r() * 400 : 40 + r() * 70, sd.lim - 50 - s4));
+      const s5 = s4 + fin;
+      const pts = [pt(half + pinL, v0), pt(s1, v0), pt(s2, v2), pt(s3, v2), pt(s4, v4), pt(s5, v4)];
+      top += 'M' + pts.map((p) => P(p[0], p[1])).join('L');
+      const e = pts[5];
+      vias += ring(e[0], e[1], 9);
+      holes += ring(e[0], e[1], 3.5);
+    }
+  });
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((q) => {
+    [235, 290, 345].forEach((t) => {
+      const x = CX + q[0] * t, y = CY + q[1] * t;
+      pads += rect(x - 15, y - 7, x - 5, y + 7) + rect(x + 5, y - 7, x + 15, y + 7);
+      smd += rect(x - 6, y - 6, x + 6, y + 6);
+    });
+  });
+  let inner = '', innerPads = '';
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  for (let k = 0; k < 95; k++) {
+    let x = Math.round(r() * 64) * 40, y = Math.round(r() * 36) * 40;
+    let di = Math.floor(r() * 4) * 2;
+    let path = 'M' + P(x, y);
+    innerPads += ring(x, y, 5);
+    const segs = 2 + Math.floor(r() * 4);
+    for (let j = 0; j < segs; j++) {
+      const L = (2 + Math.floor(r() * 6)) * 40;
+      x += dirs[di][0] * L; y += dirs[di][1] * L;
+      path += 'L' + P(x, y);
+      di = (di + (r() < 0.5 ? 1 : 7)) % 8;
+    }
+    inner += path;
+    innerPads += ring(x, y, 5);
+  }
+  return { top, pins, vias, holes, pads, smd, inner, innerPads };
+}
+const g = build(7);
+document.querySelectorAll('.top').forEach((el) => el.setAttribute('d', g.top));
+['pins','vias','holes','pads','smd','inner','innerPads'].forEach((k) => document.getElementById(k).setAttribute('d', g[k]));
+</script>
+</body>
+</html>

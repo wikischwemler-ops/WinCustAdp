@@ -25,6 +25,7 @@ WinCustAdp/
 ├── registry/       .reg-Dateien, eine Funktion pro Datei
 ├── scripts/        .ps1-Dateien für alles, was .reg nicht kann
 ├── config/         Listen für die Skripte, z. B. zu entfernende Apps
+├── live-hintergrund/ Animierter Desktop-Hintergrund und Sperrbildschirm-Bild
 ├── manual/         Skripte zum einzelnen Ausführen per Doppelklick (nicht in Customize)
 ├── tools/          Hilfen fürs Repo selbst (nicht von Customize.ps1 ausgeführt)
 ├── .githooks/      Prüfung der Branch-Namen beim Push
@@ -83,6 +84,18 @@ Operas eigene Kacheln (Speed Dial mit Partnerwerbung wie Temu, Booking, OTTO) ga
 
 Kacheln ändern: [`opera-startseite/tiles.js`](opera-startseite/tiles.js) bearbeiten, dann neuen Tab öffnen.
 
+## Live-Hintergrund (`live-hintergrund/`)
+
+![Animierter Elektronik-Hintergrund: Chip mit leuchtenden Leiterbahnen](docs/images/live-hintergrund.png)
+
+*Animierter Desktop-Hintergrund: Lichtimpulse laufen vom Chip nach außen.*
+
+- **An:** Doppelklick auf `manual/Live-Hintergrund.cmd`. Ein randloses Chrome-Fenster zeigt `live-hintergrund/index.html` hinter den Desktop-Symbolen. Nur Hauptbildschirm, braucht Google Chrome, sonst nichts zu installieren.
+- **Aus:** `manual/Live-Hintergrund-Aus.cmd` stellt das normale Hintergrundbild wieder her.
+- **Sperrbildschirm:** `manual/Sperrbildschirm.cmd` setzt `live-hintergrund/hintergrund.png` (2560×1440) als Standbild; Windows erlaubt dort keine Animation. Das vorherige Bild wird nicht gesichert; ändern unter Einstellungen › Personalisierung › Sperrbildschirm.
+
+Nach einer Neuanmeldung neu starten (kein Autostart). Das Chrome-Fenster läuft dauerhaft mit und braucht etwas Leistung.
+
 ## Apps entfernen
 
 `scripts/Apps-Remove.ps1` entfernt alle Apps aus [`config/apps-remove.json`](config/apps-remove.json) – für alle Benutzer und aus dem Windows-Abbild, damit sie für neue Benutzer nicht wiederkommen. Nicht installierte Apps werden übersprungen.
@@ -109,7 +122,7 @@ Die Skripte in `manual/` (Edge entfernen, Opera-Startseite …) bleiben bewusst 
 
 ## Manuelle Skripte (`manual/`)
 
-Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppelklick auf seine `.cmd`-Datei gestartet, fragt nach Admin-Rechten und lässt das Fenster offen, bis du Enter drückst.
+Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppelklick auf seine `.cmd`-Datei gestartet, fragt bei Bedarf nach Admin-Rechten und lässt das Fenster offen, bis du Enter drückst.
 
 | Starter | Wirkung |
 |---|---|
@@ -118,6 +131,8 @@ Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppe
 | `Usb-VBoxUSBMon-Off.cmd` | Schaltet den VirtualBox-USB-Filtertreiber `VBoxUSBMon` ab (Starttyp „deaktiviert“, Treiber wird gestoppt). Der Filter sitzt im Weg jedes USB-Geräts und kann Maus, Tastatur oder Headset verzögern, auch wenn VirtualBox nicht läuft. Nicht nutzen, wenn du USB-Geräte in VirtualBox brauchst; rückgängig: `sc.exe config VBoxUSBMon start= demand`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Power-MaxPerformance.cmd` | Alles auf maximale Leistung am Netzteil: Energiesparplan „Ultimativ“ (sonst „Höchstleistung“), CPU 100 %, Boost aggressiv, kein Standby/Ruhezustand, Display und Festplatte gehen nie aus, Deckel zu = nichts, USB-Energiesparen und PCIe-Link-Sparen aus, WLAN auf Höchstleistung, bei allen Geräten „Computer darf Gerät ausschalten“ aus. Nur Netzbetrieb (Akku bleibt unverändert), Sicherung des alten Plans in `backups/`. Mehr Wärme und Lüfterlärm. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Defender-CpuLimit.cmd` | Begrenzt Defender-Scans auf 20 % CPU, niedrige Priorität, nur im Leerlauf. Der Echtzeitschutz bleibt unverändert. Rückgängig: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority $false`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
+| `Live-Hintergrund.cmd` / `Live-Hintergrund-Aus.cmd` | Animierten Desktop-Hintergrund starten / beenden. Ohne Admin-Rechte. |
+| `Sperrbildschirm.cmd` | Elektronik-Bild als Sperrbildschirm setzen. Ohne Admin-Rechte. |
 | `Start-AppList.cmd` | Startmenü nur mit schlichter App-Liste (ohne Kategorien, „Zuletzt hinzugefügt“, Empfehlungen); lädt das Startmenü sofort neu. Ohne Admin-Rechte. |
 | `Opera-Startseite.cmd` | Opera-Startseite ohne Werbung, nur eigene Kacheln: verschiebt Partner-Kacheln (Booking, Temu, OTTO, TUI, AliExpress …) in den Papierkorb, damit Opera sie nicht wieder anlegt, schaltet Werbebenachrichtigungen, Vorschläge, Shopping-Deals und „akzeptable Werbung“ ab und legt die Kacheln aus [`config/opera-speeddial.json`](config/opera-speeddial.json) in dieser Reihenfolge an (selbst angelegte bleiben dahinter). Schließt und startet Opera neu, braucht Python (installiert `cryptography` bei Bedarf). Ohne Admin-Rechte. |
 
