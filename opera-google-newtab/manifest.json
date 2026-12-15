@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Google Neuer Tab",
+  "version": "1.0.0",
+  "description": "Jeder neue Tab öffnet google.de.",
+  "chrome_url_overrides": { "newtab": "newtab.html" }
+}
