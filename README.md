@@ -104,6 +104,8 @@ Entfernte Apps lassen sich über den Microsoft Store neu installieren.
 - `Usb-VBoxUSBMon-Off.ps1`: VirtualBox-USB-Filtertreiber aus (Maus-/Tastaturverzögerung),
 - `Defender-CpuLimit.ps1`: Defender-Scans höchstens 10 % CPU, niedrige Priorität, nur im Leerlauf,
 - `Power-MaxPerformance.ps1`: am Netzteil maximale Leistung, kein Standby, USB und Geräte nie abschalten.
+- `Desktop-Shortcuts.ps1`: Desktop-Symbole für Opera, GridCraft, WordCraft, DeckCraft, ScreenCraft (nur wenn installiert und noch keins da ist) sowie `Herunterfahren.bat`, `Neustart.bat` und `Opera-Verlauf-loeschen.bat`,
+- `Opera-Google-Start.ps1`: Opera startet mit google.de und kopiert die Erweiterung `opera-google-newtab` nach `C:\tools` (jeder neue Tab soll google.de öffnen; `--load-extension` ist in einem Testprofil nicht angesprungen, also nach dem Opera-Neustart prüfen),
 - `Search-CpuLimit.ps1`: Windows-Suche (SearchIndexer, SearchProtocolHost, SearchFilterHost) hart auf 5 % CPU begrenzt (Startup-Task mit Job-Object, Kopie in `%ProgramData%\WinCustAdp`) plus Idle-CPU- und sehr niedrige I/O-Priorität,
 
 Die Skripte in `manual/` (Edge entfernen, Opera-Startseite …) bleiben bewusst einzeln, weil sie von Vorbedingungen abhängen.
