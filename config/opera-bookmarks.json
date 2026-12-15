@@ -1,0 +1,73 @@
+{
+  "_comment": "Bookmarks bar (name, address, folders). Written by manual/Opera-Export.cmd, read by manual/Opera-Sync-Import.cmd.",
+  "bookmark_bar": [
+    {
+      "name": "Garmin Dashboard",
+      "url": "https://wikischwemler-ops.github.io/MySportDashBoard/"
+    },
+    {
+      "name": "SearchRadar – results",
+      "url": "https://htmlpreview.github.io/?https://github.com/wikischwemler-ops/SearchRadar/blob/main/site/index.html"
+    },
+    {
+      "name": "WhatsApp",
+      "url": "https://web.whatsapp.com/"
+    },
+    {
+      "name": "fletto2/zoyi_gui: Desktop app for the ZOYI ZT703S and ZT706S scopemeters running OpenOSC firmware, fast thanks to OpenOSC's desktop SCPI extensions",
+      "url": "https://github.com/fletto2/zoyi_gui/tree/main"
+    },
+    {
+      "name": "Modellaufzug",
+      "url": "http://127.0.0.1:8770/"
+    },
+    {
+      "name": "storytold/craft-anything: Craft Anything: understand how any software works, and craft your own.",
+      "url": "https://github.com/storytold/craft-anything"
+    },
+    {
+      "name": "GoveeRemote",
+      "url": "http://goveeremote./"
+    },
+    {
+      "name": "SolarMonitor",
+      "url": "https://wikischwemler-ops.github.io/SolarMonitor/"
+    },
+    {
+      "name": "AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis",
+      "url": "https://artificialanalysis.ai/agents/coding-agents?coding-agents-performance-chart=benchmark-score-by-eval#harness-comparison"
+    },
+    {
+      "name": "AI Coding Agent Benchmarks & Leaderboard | Artificial Analysis",
+      "url": "https://artificialanalysis.ai/agents/coding-agents"
+    },
+    {
+      "name": "Garmin Connect",
+      "url": "https://connect.garmin.com/app/home"
+    },
+    {
+      "name": "ChatGPT Deutsch",
+      "url": "https://chatgpt.com/de-DE/"
+    },
+    {
+      "name": "wikischwemler-ops",
+      "url": "https://github.com/wikischwemler-ops"
+    },
+    {
+      "name": "ArtCraft",
+      "url": "https://github.com/storytold"
+    },
+    {
+      "name": "Home | Garmin Developers",
+      "url": "https://developer.garmin.com/"
+    },
+    {
+      "name": "HMI Smart Displays | Espressif Systems",
+      "url": "https://www.espressif.com/solutions/hmi/smart-displays?utm_source=chatgpt.com"
+    },
+    {
+      "name": "github.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-7B",
+      "url": "https://github.com/waveshareteam/ESP32-P4-WIFI6-Touch-LCD-7B"
+    }
+  ]
+}

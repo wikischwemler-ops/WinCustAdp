@@ -1,0 +1,12 @@
+{
+  "_comment": "Whitelisted Opera settings; nothing personal.",
+  "prefs": {
+    "startpage.show_campaigns": false,
+    "speeddial.show_suggestions": false,
+    "search.suggest_enabled": false,
+    "dropdown.promotedSuggestions.enabled": false,
+    "adblocker.acceptable_ads.enabled": false,
+    "bookmark_bar.show_on_all_tabs": true,
+    "bookmark_bar.auto_visibility": true
+  }
+}
