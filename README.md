@@ -102,7 +102,7 @@ Entfernte Apps lassen sich über den Microsoft Store neu installieren.
 `Customize.cmd` ist die Ein-Klick-Lösung nach einer Neuinstallation: Registry, Apps entfernen und zusätzlich
 
 - `Usb-VBoxUSBMon-Off.ps1`: VirtualBox-USB-Filtertreiber aus (Maus-/Tastaturverzögerung),
-- `Defender-CpuLimit.ps1`: Defender-Scans höchstens 20 % CPU, niedrige Priorität, nur im Leerlauf,
+- `Defender-CpuLimit.ps1`: Defender-Scans höchstens 10 % CPU, niedrige Priorität, nur im Leerlauf,
 - `Power-MaxPerformance.ps1`: am Netzteil maximale Leistung, kein Standby, USB und Geräte nie abschalten.
 
 Die Skripte in `manual/` (Edge entfernen, Opera-Startseite …) bleiben bewusst einzeln, weil sie von Vorbedingungen abhängen.
@@ -117,7 +117,7 @@ Diese Skripte führt `Customize.cmd` **nicht** aus. Jedes wird einzeln per Doppe
 | `Apps-Remove.cmd` | Entfernt die Apps aus `config/apps-remove.json` – wie in Customize, nur einzeln. |
 | `Usb-VBoxUSBMon-Off.cmd` | Schaltet den VirtualBox-USB-Filtertreiber `VBoxUSBMon` ab (Starttyp „deaktiviert“, Treiber wird gestoppt). Der Filter sitzt im Weg jedes USB-Geräts und kann Maus, Tastatur oder Headset verzögern, auch wenn VirtualBox nicht läuft. Nicht nutzen, wenn du USB-Geräte in VirtualBox brauchst; rückgängig: `sc.exe config VBoxUSBMon start= demand`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Power-MaxPerformance.cmd` | Alles auf maximale Leistung am Netzteil: Energiesparplan „Ultimativ“ (sonst „Höchstleistung“), CPU 100 %, Boost aggressiv, kein Standby/Ruhezustand, Display und Festplatte gehen nie aus, Deckel zu = nichts, USB-Energiesparen und PCIe-Link-Sparen aus, WLAN auf Höchstleistung, bei allen Geräten „Computer darf Gerät ausschalten“ aus. Nur Netzbetrieb (Akku bleibt unverändert), Sicherung des alten Plans in `backups/`. Mehr Wärme und Lüfterlärm. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
-| `Defender-CpuLimit.cmd` | Begrenzt Defender-Scans auf 20 % CPU, niedrige Priorität, nur im Leerlauf. Der Echtzeitschutz bleibt unverändert. Rückgängig: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority $false`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
+| `Defender-CpuLimit.cmd` | Begrenzt Defender-Scans auf 10 % CPU, niedrige Priorität, nur im Leerlauf. Der Echtzeitschutz bleibt unverändert. Rückgängig: `Set-MpPreference -ScanAvgCPULoadFactor 50 -EnableLowCpuPriority $false`. Läuft auch automatisch in `Customize.cmd`; dieser Starter ist nur zum einzelnen Ausführen. |
 | `Start-AppList.cmd` | Startmenü nur mit schlichter App-Liste (ohne Kategorien, „Zuletzt hinzugefügt“, Empfehlungen); lädt das Startmenü sofort neu. Ohne Admin-Rechte. |
 | `Opera-Startseite.cmd` | Opera-Startseite ohne Werbung, nur eigene Kacheln: verschiebt Partner-Kacheln (Booking, Temu, OTTO, TUI, AliExpress …) in den Papierkorb, damit Opera sie nicht wieder anlegt, schaltet Werbebenachrichtigungen, Vorschläge, Shopping-Deals und „akzeptable Werbung“ ab und legt die Kacheln aus [`config/opera-speeddial.json`](config/opera-speeddial.json) in dieser Reihenfolge an (selbst angelegte bleiben dahinter). Schließt und startet Opera neu, braucht Python (installiert `cryptography` bei Bedarf). Ohne Admin-Rechte. |
 
