@@ -13,6 +13,8 @@ rem
 rem Es wird mit leerem Passwort angemeldet, das Skript gibt nur Statusmeldungen aus (keine Abfragen).
 rem Nur mit -Zugang koennen Passwoerter eingegeben werden; sie liegen verschluesselt unter
 rem %LOCALAPPDATA%\WinCustAdp\router-zugang.json (nicht im Repository).
+rem Passwoerter alternativ in %LOCALAPPDATA%\WinCustAdp\router-passwoerter.txt eintragen (Zeilen
+rem dlink=... und speedport=...): Das Skript uebernimmt sie beim naechsten Lauf und loescht die Textdatei.
 rem Bei Erfolg schliesst sich das Fenster selbst, bei Fehler bleibt es 60 s offen.
 setlocal
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c=[IO.File]::ReadAllText('%~f0'); $i=$c.IndexOf('#PS1-'+'START#'); & ([scriptblock]::Create($c.Substring($i))) %*; exit $LASTEXITCODE"
@@ -112,7 +114,27 @@ function Save-Zugang([string]$Name, [string]$Plain) {
     ([pscustomobject]$d) | ConvertTo-Json | Set-Content -Path $ZugangFile -Encoding UTF8
 }
 
+$PwDatei = Join-Path $ZugangDir 'router-passwoerter.txt'
+
+# Klartext-Datei einlesen, verschluesseln (DPAPI) und die Klartext-Datei danach loeschen.
+function Import-PasswortDatei {
+    if (-not (Test-Path $PwDatei)) { return }
+    $v = @{}
+    foreach ($line in Get-Content $PwDatei) {
+        if ($line -match '^\s*(dlink|speedport)\s*=(.*)$') { $v[$Matches[1]] = $Matches[2].Trim() }
+    }
+    $done = $false
+    foreach ($k in 'dlink', 'speedport') {
+        if ($v.ContainsKey($k) -and $v[$k] -ne 'HIER-PASSWORT-EINTRAGEN') { Save-Zugang $k $v[$k]; $done = $true }
+    }
+    if ($done) {
+        Remove-Item $PwDatei -Force
+        Write-Step 'Passwoerter aus router-passwoerter.txt uebernommen, verschluesselt gespeichert, Textdatei geloescht.'
+    }
+}
+
 function Get-Zugang {
+    Import-PasswortDatei
     $r = @{ dlink = ''; speedport = '' }
     if ($Zugang) {
         # Nur auf ausdruecklichen Wunsch (-Zugang): Passwoerter eingeben und speichern.
