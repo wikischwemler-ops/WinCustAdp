@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Recall (AI snapshots of the screen) off: no analysis of screen contents, no saving of snapshots.
+; Only has an effect on Copilot+ PCs; harmless elsewhere.
+; Undo: set the values below to 0 or delete them.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsAI]
+"AllowRecallEnablement"=dword:00000000
+"DisableAIDataAnalysis"=dword:00000001
