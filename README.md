@@ -110,14 +110,14 @@ Fremde Programme liegen nicht im Repo. Wer TreeSizeFree, mp3_tag und AnyDesk mit
 
 Die SHA-256-Summe stammt vom GitHub-Release selbst und schützt vor einem beschädigten Download, nicht vor einem manipulierten Release.
 ## Router neu starten (`tools/Router-Neustart.bat`)
-**Doppelklick auf `tools/Router-Neustart.bat`** startet erst den D-Link (DIR-2660, `192.168.0.1`), danach den Speedport Pro (`192.168.2.1`) über das Netzwerk neu und wartet per Ping, bis das Internet wieder da ist (Ergebnis in grün/gelb/rot). Vorher wird die Anmeldung an **beiden** Routern geprüft: Scheitert eine, wird nichts neu gestartet. Das Internet ist dabei einige Minuten unterbrochen, deshalb gibt es eine Rückfrage.
+**Doppelklick auf `tools/Router-Neustart.bat`** startet erst den D-Link (DIR-2660, `192.168.0.1`), danach den Speedport Pro (`192.168.2.1`) über das Netzwerk neu und wartet per Ping, bis das Internet wieder da ist (Ergebnis in grün/gelb/rot). Vorher wird die Anmeldung an **beiden** Routern geprüft: Scheitert eine, wird nichts neu gestartet. Das Internet ist dabei einige Minuten unterbrochen.
 
-Beim ersten Lauf fragt das Skript die beiden Router-Passwörter ab (Eingabe unsichtbar) und legt sie mit Windows-DPAPI verschlüsselt unter `%LOCALAPPDATA%\WinCustAdp\router-zugang.json` ab, also außerhalb des Repos und nur mit diesem Windows-Konto lesbar.
+Das Skript gibt nur Statusmeldungen aus und fragt nie etwas ab (keine Rückfrage, keine Tastenpause). Es meldet sich mit leerem Passwort an; hat ein Router eins, einmal `tools\Router-Neustart.bat -Zugang` starten: Das Passwort wird mit Windows-DPAPI verschlüsselt unter `%LOCALAPPDATA%\WinCustAdp\router-zugang.json` abgelegt, also außerhalb des Repos und nur mit diesem Windows-Konto lesbar. Bei Erfolg schließt sich das Fenster selbst, bei einem Fehler bleibt es 60 Sekunden offen.
 
 ```
 tools\Router-Neustart.bat -Pruefen       # Trockenlauf: nur Anmeldung testen, nichts neu starten
-tools\Router-Neustart.bat -Ja            # ohne Rückfrage
-tools\Router-Neustart.bat -Zugang        # Passwörter neu eingeben
+tools\Router-Neustart.bat -Rueckfrage    # vorher "j/N" fragen
+tools\Router-Neustart.bat -Zugang        # Passwörter eingeben und speichern
 tools\Router-Neustart.bat -NurDLink      # oder -NurSpeedport
 ```
 

@@ -4,19 +4,24 @@ rem Internet wieder da ist. Doppelklick genuegt; keine Administratorrechte noeti
 rem Die Datei ist eigenstaendig (PowerShell-Code steht unten drin): sie funktioniert auch
 rem allein, z. B. kopiert auf den Desktop.
 rem
-rem   Router-Neustart.bat              fragt kurz nach und startet beide Router neu
+rem   Router-Neustart.bat              startet beide Router sofort neu (keine Eingabe noetig)
 rem   Router-Neustart.bat -Pruefen     Trockenlauf: nur Anmeldung testen, nichts neu starten
-rem   Router-Neustart.bat -Ja          ohne Rueckfrage
-rem   Router-Neustart.bat -Zugang      Passwoerter neu eingeben
+rem   Router-Neustart.bat -Rueckfrage  vorher "j/N" fragen
+rem   Router-Neustart.bat -Zugang      Passwoerter eingeben und speichern (nur bei Bedarf)
 rem   Router-Neustart.bat -NurDLink    (oder -NurSpeedport) nur einen der beiden
 rem
-rem Beim ersten Lauf werden die beiden Router-Passwoerter abgefragt und verschluesselt unter
-rem %LOCALAPPDATA%\WinCustAdp\router-zugang.json gespeichert (nicht im Repository).
+rem Es wird mit leerem Passwort angemeldet, das Skript gibt nur Statusmeldungen aus (keine Abfragen).
+rem Nur mit -Zugang koennen Passwoerter eingegeben werden; sie liegen verschluesselt unter
+rem %LOCALAPPDATA%\WinCustAdp\router-zugang.json (nicht im Repository).
+rem Bei Erfolg schliesst sich das Fenster selbst, bei Fehler bleibt es 60 s offen.
 setlocal
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c=[IO.File]::ReadAllText('%~f0'); $i=$c.IndexOf('#PS1-'+'START#'); & ([scriptblock]::Create($c.Substring($i))) %*; exit $LASTEXITCODE"
 set "RC=%ERRORLEVEL%"
-echo.
-pause
+if not "%RC%"=="0" (
+  echo.
+  echo Fenster schliesst sich in 60 Sekunden ...
+  ping -n 61 127.0.0.1 >nul
+)
 exit /b %RC%
 #PS1-START#
 <#
@@ -35,7 +40,8 @@ exit /b %RC%
     5. Warten, bis das Internet wieder erreichbar ist (Ping auf 1.1.1.1 / 8.8.8.8), Ergebnis ausgeben.
 
   Zugangsdaten
-    Werden beim ersten Lauf abgefragt (Eingabe verdeckt) und mit Windows-DPAPI verschluesselt
+    Standard: leeres Passwort, es gibt nie eine Abfrage. Nur mit -Zugang werden Passwoerter
+    eingegeben (Eingabe verdeckt) und mit Windows-DPAPI verschluesselt
     unter %LOCALAPPDATA%\WinCustAdp\router-zugang.json abgelegt. Die Datei liegt ausserhalb des
     Repositorys, ist nur mit diesem Windows-Konto auf diesem PC lesbar und wird nie committet.
     Neu eingeben: -Zugang.
@@ -43,8 +49,8 @@ exit /b %RC%
 .PARAMETER Pruefen
   Trockenlauf: meldet sich an beiden Routern an und prueft, ob "Neustart" angeboten wird,
   startet aber nichts neu.
-.PARAMETER Ja
-  Keine Rueckfrage vor dem Neustart.
+.PARAMETER Rueckfrage
+  Vor dem Neustart "j/N" fragen (Standard: sofort neu starten).
 .PARAMETER Zugang
   Zugangsdaten neu abfragen und speichern.
 .PARAMETER NurDLink
@@ -55,7 +61,7 @@ exit /b %RC%
 [CmdletBinding()]
 param(
     [switch]$Pruefen,
-    [switch]$Ja,
+    [switch]$Rueckfrage,
     [switch]$Zugang,
     [switch]$NurDLink,
     [switch]$NurSpeedport,
@@ -74,6 +80,7 @@ function Write-Step([string]$Text) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Da
 function Stop-Mit([string]$Text)   { Write-Host ''; Write-Host "FEHLER: $Text" -ForegroundColor Red; exit 1 }
 
 # --- Windows PowerShell 5.1 meldet bei den Router-Antworten sonst "protocol violation" -------
+[Net.ServicePointManager]::Expect100Continue = $false   # D-Link antwortet sonst mit 417
 try {
     $t = [Type]::GetType('System.Net.Configuration.SettingsSectionInternal, System')
     $sec = $t.GetProperty('Section', [Reflection.BindingFlags]'Static,NonPublic').GetValue($null, $null)
@@ -93,30 +100,47 @@ function ConvertTo-Plain([securestring]$s) {
     finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
 
+function Save-Zugang([string]$Name, [string]$Plain) {
+    $d = [ordered]@{ dlink = ''; speedport = '' }
+    if (Test-Path $ZugangFile) {
+        try { $o = Get-Content $ZugangFile -Raw | ConvertFrom-Json
+              if ($null -ne $o.dlink) { $d.dlink = [string]$o.dlink }
+              if ($null -ne $o.speedport) { $d.speedport = [string]$o.speedport } } catch { }
+    }
+    $d[$Name] = if ($Plain.Length) { ConvertFrom-SecureString (ConvertTo-SecureString $Plain -AsPlainText -Force) } else { '' }
+    New-Item -ItemType Directory -Force -Path $ZugangDir | Out-Null
+    ([pscustomobject]$d) | ConvertTo-Json | Set-Content -Path $ZugangFile -Encoding UTF8
+}
+
 function Get-Zugang {
-    $d = $null
-    if ((Test-Path $ZugangFile) -and -not $Zugang) {
-        try { $d = Get-Content $ZugangFile -Raw | ConvertFrom-Json } catch { $d = $null }
-    }
-    if (-not $d -or -not $d.dlink -or -not $d.speedport) {
-        Write-Host ''
-        Write-Host 'Erster Lauf: Router-Passwoerter eingeben (Eingabe bleibt unsichtbar).'
-        Write-Host 'Sie werden verschluesselt nur auf diesem PC gespeichert, nie im Repository.'
-        Write-Host ''
-        $p1 = Read-Host "Passwort D-Link ($DLinkIp, Benutzer $DLinkUser; leer lassen falls keines)" -AsSecureString
-        $p2 = Read-Host "Passwort Speedport ($SpeedportIp, Benutzer $SpeedportUser)" -AsSecureString
-        $d = [pscustomobject]@{
-            dlink     = ConvertFrom-SecureString $p1
-            speedport = ConvertFrom-SecureString $p2
-        }
-        New-Item -ItemType Directory -Force -Path $ZugangDir | Out-Null
-        $d | ConvertTo-Json | Set-Content -Path $ZugangFile -Encoding UTF8
+    $r = @{ dlink = ''; speedport = '' }
+    if ($Zugang) {
+        # Nur auf ausdruecklichen Wunsch (-Zugang): Passwoerter eingeben und speichern.
+        Write-Host 'Passwoerter eingeben (leer = keines; Eingabe unsichtbar).'
+        $r.dlink     = ConvertTo-Plain (Read-Host "Passwort D-Link ($DLinkIp, Benutzer $DLinkUser)" -AsSecureString)
+        $r.speedport = ConvertTo-Plain (Read-Host "Passwort Speedport ($SpeedportIp, Benutzer $SpeedportUser)" -AsSecureString)
+        Save-Zugang 'dlink' $r.dlink; Save-Zugang 'speedport' $r.speedport
         Write-Host "Gespeichert: $ZugangFile"
-        Write-Host ''
     }
-    [pscustomobject]@{
-        DLink     = ConvertTo-Plain (ConvertTo-SecureString $d.dlink)
-        Speedport = ConvertTo-Plain (ConvertTo-SecureString $d.speedport)
+    elseif (Test-Path $ZugangFile) {
+        try {
+            $d = Get-Content $ZugangFile -Raw | ConvertFrom-Json
+            foreach ($k in 'dlink', 'speedport') {
+                if ($d.$k) { $r[$k] = ConvertTo-Plain (ConvertTo-SecureString $d.$k) }
+            }
+        } catch { }
+    }
+    [pscustomobject]@{ DLink = $r.dlink; Speedport = $r.speedport }
+}
+
+# Meldet an. Es gibt keine Abfragen: scheitert die Anmeldung, wird das gemeldet und abgebrochen.
+function Connect-MitNachfrage([string]$Name, [string]$Key, [scriptblock]$Connect, [string]$Pass) {
+    try { return @{ Conn = (& $Connect $Pass); Pass = $Pass } }
+    catch {
+        if ($_.Exception.Message -match 'abgelehnt') {
+            throw "$($_.Exception.Message) Es ist ein Passwort noetig: einmal 'Router-Neustart.bat -Zugang' starten und es eingeben."
+        }
+        throw
     }
 }
 
@@ -166,7 +190,7 @@ function Connect-DLink([string]$Ip, [string]$User, [string]$Password) {
     $s.Cookies.Add((New-Object Net.Cookie('uid', $ck, '/', $Ip)))
     $x = Invoke-Hnap $s $Ip 'Login' "<Action>login</Action><Username>$User</Username><LoginPassword>$pass</LoginPassword><Captcha></Captcha>" $priv
     $res = (Get-HnapValue $x 'LoginResult').ToUpper()
-    if ($res -notin 'OK', 'SUCCESS') { throw "D-Link: Anmeldung abgelehnt ($res). Passwort pruefen (Neu eingeben mit -Zugang)." }
+    if ($res -notin 'OK', 'SUCCESS') { throw "D-Link: Anmeldung abgelehnt ($res)." }
     [pscustomobject]@{ Session = $s; Ip = $Ip; Key = $priv }
 }
 
@@ -222,7 +246,7 @@ function Connect-Speedport([string]$Ip, [string]$User, [string]$Password) {
     # 16777239 = XMO_NO_ERR (Aktion ok); 16777216 = XMO_REQUEST_NO_ERR (Anfrage ok)
     if (-not $act -or $act.error.code -ne 16777239 -or -not $cb) {
         $code = if ($act) { $act.error.code } else { $resp.reply.error.code }
-        throw "Speedport: Anmeldung abgelehnt (Code $code). Passwort pruefen (Neu eingeben mit -Zugang)."
+        throw "Speedport: Anmeldung abgelehnt (Code $code)."
     }
     $C.SessionId = [string]$cb.parameters.id
     $C.Nonce     = [string]$cb.parameters.nonce
@@ -298,14 +322,19 @@ else {
 try {
     if ($tuDLink) {
         Write-Step "Pruefe Anmeldung am D-Link ($DLinkIp) ..."
-        $dl = Connect-DLink $DLinkIp $DLinkUser $dlPass
+        $r = Connect-MitNachfrage 'D-Link' 'dlink' { param($pw) Connect-DLink $DLinkIp $DLinkUser $pw } $dlPass
+        $dl = $r.Conn; $dlPass = $r.Pass
         $info = Test-DLinkReboot $dl
         if (-not $info.HatReboot) { throw 'D-Link bietet die Aktion "Reboot" nicht an.' }
         Write-Step "D-Link ok: $($info.Model), Neustart verfuegbar."
     }
     if ($tuSpeed) {
         Write-Step "Pruefe Anmeldung am Speedport ($SpeedportIp) ..."
-        $sp = Connect-Speedport $SpeedportIp $spUser $spPass
+        if ($TestGastLogin) { $sp = Connect-Speedport $SpeedportIp $spUser $spPass }
+        else {
+            $r = Connect-MitNachfrage 'Speedport' 'speedport' { param($pw) Connect-Speedport $SpeedportIp $SpeedportUser $pw } $spPass
+            $sp = $r.Conn; $spPass = $r.Pass
+        }
         Write-Step "Speedport ok: angemeldet als $spUser."
         Disconnect-Speedport $sp
     }
@@ -318,7 +347,7 @@ if ($Pruefen -or $TestGastLogin) {
 }
 
 # --- 2. Rueckfrage ------------------------------------------------------------------------------
-if (-not $Ja) {
+if ($Rueckfrage) {
     Write-Host ''
     Write-Host 'Das Internet ist dabei einige Minuten unterbrochen (WLAN-Verbindung bricht kurz ab).'
     $a = Read-Host 'Jetzt neu starten? (j/N)'
