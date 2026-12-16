@@ -109,6 +109,20 @@ tools\tools-installieren.bat -Nur wordcraft,gridcraft   # nur diese Tools
 Fremde Programme liegen nicht im Repo. Wer TreeSizeFree, mp3_tag und AnyDesk mit nach `C:\tools` kopieren lassen will, legt sie selbst als Ordner `TreeSizeFree`, `mp3_tag` und `anydesk` in `tools/` (nicht im Git); fehlen sie, wird der Schritt übersprungen.
 
 Die SHA-256-Summe stammt vom GitHub-Release selbst und schützt vor einem beschädigten Download, nicht vor einem manipulierten Release.
+## Router neu starten (`tools/Router-Neustart.bat`)
+**Doppelklick auf `tools/Router-Neustart.bat`** startet erst den D-Link (DIR-2660, `192.168.0.1`), danach den Speedport Pro (`192.168.2.1`) über das Netzwerk neu und wartet per Ping, bis das Internet wieder da ist (Ergebnis in grün/gelb/rot). Vorher wird die Anmeldung an **beiden** Routern geprüft: Scheitert eine, wird nichts neu gestartet. Das Internet ist dabei einige Minuten unterbrochen, deshalb gibt es eine Rückfrage.
+
+Beim ersten Lauf fragt das Skript die beiden Router-Passwörter ab (Eingabe unsichtbar) und legt sie mit Windows-DPAPI verschlüsselt unter `%LOCALAPPDATA%\WinCustAdp\router-zugang.json` ab, also außerhalb des Repos und nur mit diesem Windows-Konto lesbar.
+
+```
+tools\Router-Neustart.bat -Pruefen       # Trockenlauf: nur Anmeldung testen, nichts neu starten
+tools\Router-Neustart.bat -Ja            # ohne Rückfrage
+tools\Router-Neustart.bat -Zugang        # Passwörter neu eingeben
+tools\Router-Neustart.bat -NurDLink      # oder -NurSpeedport
+```
+
+Technik: D-Link über HNAP1 (HMAC-MD5-Anmeldung, Aktion `Reboot`), Speedport über die Sagemcom-Schnittstelle `/cgi/json-req` (SHA-512-Anmeldung, Aktion `reboot`). Benutzer: `Admin` (D-Link) und `admin` (Speedport). Andere IPs per `-DLinkIp` / `-SpeedportIp`.
+
 ## Apps entfernen
 
 `scripts/Apps-Remove.ps1` entfernt alle Apps aus [`config/apps-remove.json`](config/apps-remove.json) – für alle Benutzer und aus dem Windows-Abbild, damit sie für neue Benutzer nicht wiederkommen. Nicht installierte Apps werden übersprungen.
