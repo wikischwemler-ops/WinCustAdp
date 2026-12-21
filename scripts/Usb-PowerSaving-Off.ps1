@@ -39,6 +39,18 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# Log every run to logs\ (next to the repo) or %ProgramData%\WinCustAdp when run by the startup task
+$logDir = if ($DevicesOnly) { Join-Path $env:ProgramData 'WinCustAdp' } else { Join-Path (Split-Path $PSScriptRoot -Parent) 'logs' }
+New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+$logFile = Join-Path $logDir ("usb-powersaving-{0}.log" -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+try { Start-Transcript -Path $logFile -Force | Out-Null } catch { }
+trap {
+    Write-Host ("[FAIL] line {0}: {1}" -f $_.InvocationInfo.ScriptLineNumber, $_.Exception.Message) -ForegroundColor Red
+    Write-Host $_.InvocationInfo.Line
+    try { Stop-Transcript | Out-Null } catch { }
+    break
+}
+
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw 'Usb-PowerSaving-Off.ps1 needs administrator rights.'
@@ -129,3 +141,5 @@ if (-not $DevicesOnly) {
     }
     Write-Host '  Restart recommended.' -ForegroundColor Yellow
 }
+
+try { Stop-Transcript | Out-Null } catch { }
