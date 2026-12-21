@@ -9,7 +9,7 @@
     5. USB, hub, Thunderbolt and PnP errors of the last 7 days
 
     Elevated: manual\Dock-Check.cmd
-    Result: logs\dock-check-<timestamp>.txt (opened in Notepad).
+    Result: logs\dock-check-<timestamp>.txt (opened with the default app).
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()
@@ -95,4 +95,4 @@ Add (Get-WinEvent -FilterHashtable @{ LogName = 'System'; Level = 1, 2, 3; Start
 
 $out | Set-Content -Path $file -Encoding UTF8
 Write-Host "  Result: $file"
-Start-Process notepad.exe $file
+try { Invoke-Item -Path $file } catch { Write-Host "  (no app to open .txt - open the file by hand)" }

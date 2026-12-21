@@ -12,7 +12,7 @@
        usbipd, HidHide, Interception, ViGEm, remote-USB tools ...) and their state
 
     Elevated: manual\Usb-Filter-Check.cmd
-    Result: logs\usb-filter-check-<timestamp>.txt (opened in Notepad).
+    Result: logs\usb-filter-check-<timestamp>.txt (opened with the default app).
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()
@@ -163,4 +163,4 @@ Line '* = name/company typical for programs that hook mouse, keyboard or screen'
 
 $out | Set-Content -Path $file -Encoding UTF8
 Write-Host "  Result: $file"
-Start-Process notepad.exe $file
+try { Invoke-Item -Path $file } catch { Write-Host "  (no app to open .txt - open the file by hand)" }

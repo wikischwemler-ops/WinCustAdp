@@ -8,7 +8,7 @@
 
     Best run while the mouse is lagging. Elevated for the event log:
         manual\Mouse-Diagnose.cmd
-    Result: logs\mouse-diagnose-<timestamp>.txt (opened in Notepad).
+    Result: logs\mouse-diagnose-<timestamp>.txt (opened with the default app).
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param()
@@ -86,4 +86,4 @@ Add (Get-Counter '\Processor(_Total)\% Interrupt Time', '\Processor(_Total)\% DP
 
 $out | Set-Content -Path $file -Encoding UTF8
 Write-Host "  Result: $file"
-Start-Process notepad.exe $file
+try { Invoke-Item -Path $file } catch { Write-Host "  (no app to open .txt - open the file by hand)" }
