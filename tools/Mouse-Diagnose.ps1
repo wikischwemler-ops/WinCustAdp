@@ -31,6 +31,24 @@ Section 'Pointing devices'
 Add (Get-PnpDevice -Class Mouse -ErrorAction SilentlyContinue | Select-Object Status, FriendlyName, InstanceId)
 Add (Get-CimInstance Win32_PointingDevice | Select-Object Name, Manufacturer, DeviceInterface, Status)
 
+Section 'Connection path of mouse and keyboard (device -> hub -> controller)'
+# Shows whether a device hangs on a dock/hub or directly on the laptop, and on USB 2 or USB 3.
+function Get-Parent($id) {
+    (Get-PnpDeviceProperty -InstanceId $id -KeyName 'DEVPKEY_Device_Parent' -ErrorAction SilentlyContinue).Data
+}
+$inputs = @(Get-PnpDevice -PresentOnly -Class Mouse, Keyboard -ErrorAction SilentlyContinue | Where-Object InstanceId -match '^HID')
+foreach ($dev in $inputs) {
+    $out.Add("* $($dev.Class): $($dev.FriendlyName)")
+    $id = $dev.InstanceId
+    for ($i = 0; $i -lt 8 -and $id; $i++) {
+        $id = Get-Parent $id
+        if (-not $id) { break }
+        $p = Get-PnpDevice -InstanceId $id -ErrorAction SilentlyContinue
+        $out.Add(("    -> {0}  [{1}]" -f $p.FriendlyName, $id))
+        if ($id -match '^(PCI|ACPI)') { break }
+    }
+}
+
 Section 'Bluetooth devices'
 Add (Get-PnpDevice -Class Bluetooth -ErrorAction SilentlyContinue | Where-Object Status -eq 'OK' | Select-Object FriendlyName)
 
