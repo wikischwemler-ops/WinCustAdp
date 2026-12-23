@@ -3,14 +3,16 @@
 
     - Copies the extension opera-google-newtab\ to C:\tools\opera-google-newtab
     - Sets "--load-extension=C:\tools\opera-google-newtab https://www.google.de" on every Opera
-      shortcut (Start menu, taskbar, desktop) and on Opera's link handler. Older start page
-      arguments (own start page opera-startseite) are replaced.
+      shortcut (Start menu, taskbar, desktop) and on Opera's link handler.
+    - Leaves shortcuts and the link handler alone that already load the own start page
+      (opera-startseite, set by manual\Opera-StartseiteBeimStart.cmd): that start page wins.
+      Use -Force to replace it with google.de anyway.
     No admin rights needed for the shortcuts of the user. Opera must be restarted afterwards.
     Undo: .\scripts\Opera-Google-Start.ps1 -Undo
     Runs in Customize.cmd after Desktop-Shortcuts.ps1 (which creates the Opera icon).
 #>
 [CmdletBinding(SupportsShouldProcess)]
-param([switch]$Undo)
+param([switch]$Undo, [switch]$Force)
 $ErrorActionPreference = 'Stop'
 
 $src = Join-Path $PSScriptRoot '..\opera-google-newtab'
@@ -41,6 +43,7 @@ foreach ($d in $dirs | Where-Object { Test-Path $_ }) {
     foreach ($f in Get-ChildItem $d -Filter *.lnk -Recurse -ErrorAction SilentlyContinue) {
         $lnk = $sh.CreateShortcut($f.FullName)
         if ($lnk.TargetPath -notmatch '\\Opera\\(opera|launcher)\.exe$') { continue }
+        if (-not $Undo -and -not $Force -and $lnk.Arguments -match 'opera-startseite') { Write-Host "  $($f.Name): own start page active, skipped"; continue }
         $other = Get-OtherArgs $lnk.Arguments
         $new = if ($Undo) { $other } else { ("$other --load-extension=`"$ext`" `"$url`"").Trim() }
         if ($PSCmdlet.ShouldProcess($f.FullName, "Arguments: $new")) {
@@ -55,6 +58,7 @@ foreach ($cls in Get-ChildItem 'HKCU:\Software\Classes' | Where-Object PSChildNa
     if (-not (Test-Path $key)) { continue }
     $cmd = (Get-ItemProperty $key).'(default)'
     if ($cmd -notmatch '\\Opera\\(opera|launcher)\.exe') { continue }
+    if (-not $Undo -and -not $Force -and $cmd -match 'opera-startseite') { Write-Host "  Link start ($($cls.PSChildName)): own start page active, skipped"; continue }
     $cmd = $cmd -replace ' --load-extension="?[^"]*(opera-startseite|opera-google-newtab)"?', ''
     if (-not $Undo) { $cmd = $cmd -replace ' -- "%1"$', " --load-extension=`"$ext`" -- `"%1`"" }
     if ($PSCmdlet.ShouldProcess($key, "Link start: $cmd")) { Set-ItemProperty $key '(default)' $cmd; Write-Host "  Link start ($($cls.PSChildName))" }
