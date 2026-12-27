@@ -27,7 +27,7 @@
     .\WSL-Setup.ps1
 
 .EXAMPLE
-    .\WSL-Setup.ps1 -LinuxUser hp840g6 -SpeicherGB 8 -Prozessoren 4
+    .\WSL-Setup.ps1 -LinuxUser max -SpeicherGB 8 -Prozessoren 4
 
 .EXAMPLE
     .\WSL-Setup.ps1 -SudoOhnePasswort
