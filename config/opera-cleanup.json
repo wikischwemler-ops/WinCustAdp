@@ -1,0 +1,31 @@
+{
+  "_comment": "Einstellungen fuer manual/OperaCleanUp.bat. Alles hier ist aenderbar; uBlock Origin wird nie angefasst.",
+  "keepExtensions": ["ublock", "kccohkcpppjjkkjppopfnflnebibpida"],
+  "disableExtensions": [
+    "Rich Hints Agent", "Continue On Support", "G App Launcher", "Browser Operator",
+    "Opera AI", "Web AI", "Opera One Obsidian", "Opera Shopping", "NetMonitor",
+    "Opera Ad Blocker", "Opera Adblock", "Aria", "Opera Wallet", "Crypto Wallet",
+    "Opera Translate", "Opera Translator"
+  ],
+  "deleteDirs": ["Code Cache", "GPUCache", "Service Worker", "GrShaderCache", "ShaderCache", "DawnCache"],
+  "prefs": {
+    "translate.enabled": false,
+    "search.suggest_enabled": false,
+    "startpage.show_campaigns": false,
+    "speeddial.show_suggestions": false,
+    "dropdown.promotedSuggestions.enabled": false,
+    "adblocker.acceptable_ads.enabled": false
+  },
+  "prefsOnlyIfPresent": {
+    "_comment": "Werden nur gesetzt, wenn der Schluessel im Profil schon existiert (Schluessel je Opera-Version verschieden).",
+    "ai.enabled": false,
+    "aria.enabled": false,
+    "sidebar.enabled": false,
+    "shopping.enabled": false,
+    "wallet.enabled": false,
+    "crypto_wallet.enabled": false,
+    "adblocker.enabled": false,
+    "ad_blocker.enabled": false
+  },
+  "reportPrefPattern": "aria|shopping|wallet|sidebar|adblock|ad_block|translate|ai\\b|promot|campaign|news|crypto"
+}
