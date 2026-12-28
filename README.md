@@ -63,6 +63,12 @@ Einen Tweak deaktivieren: Datei mit `_` davor umbenennen.
 | `Search-Permissions.reg` | *Suchberechtigungen*: SafeSearch aus, keine Cloud-Treffer (Microsoft-/Geschäftskonto), kein Suchverlauf, keine Suchhighlights |
 | `Search-Indexing-Classic.reg` | *Windows durchsuchen*: Indizierung „Klassisch“ (nur Bibliotheken und Desktop), Energieeinstellungen beim Indizieren ignorieren |
 | `Search-Indexer-Off.reg` | Windows-Suchdienst (Indizierung) aus: Taskleisten-Suche findet nur noch Apps und Einstellungen, keine Dateien |
+| `Copilot-Off.reg` | Copilot aus (Richtlinie, kein Taskleisten-Knopf), keine KI-Datenanalyse, kein Click to Do |
+| `Recall-Off.reg` | Recall (KI-Bildschirmverlauf) aus; wirkt nur auf Copilot+-PCs |
+| `Widgets-Off.reg` | Widgets/Nachrichten und Wetter-Feed aus, kein Widgets-Knopf in der Taskleiste |
+| `Start-Ads-Off.reg` | Keine Werbung, App-Vorschläge und Tipps in Start, Einstellungen, Sperrbildschirm und Benachrichtigungen; kein Spotlight, keine automatisch installierten Vorschlags-Apps, kein Aktivitätsverlauf |
+| `Privacy-Telemetry-Low.reg` | Diagnosedaten auf Minimum, keine Feedback-Abfragen, keine Werbe-ID, keine maßgeschneiderten Erlebnisse, kein Fehlerbericht-Upload |
+| `Services-Telemetry-Off.ps1` (scripts) | Telemetrie-Dienste (DiagTrack, dmwappushservice, MapsBroker, RetailDemo) aus, Fehlerberichte-Dienst manuell; nichts wird gelöscht, Defender und Windows Update bleiben unberührt |
 
 Die Suche findet danach nur noch Apps und Einstellungen. Die Suche im Explorer-Ordner funktioniert weiter, ist ohne Index aber langsamer; auch die Outlook-Suche kann langsamer werden. Wieder einschalten (als Admin): `sc config WSearch start= delayed-auto` und `sc start WSearch`. (Nur einzelne Ordner aus dem Index zu nehmen geht per Registry nicht zuverlässig: Die Richtlinie *PreventIndexingCertainPaths* wird vom Suchdienst ignoriert, getestet unter 25H2.)
 
