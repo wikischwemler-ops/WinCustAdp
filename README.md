@@ -131,6 +131,7 @@ Entfernte Apps lassen sich über den Microsoft Store neu installieren.
 - `Usb-PowerSaving-Off.ps1`: USB-, Maus-, Tastatur- und Bluetooth-Energiesparen dauerhaft aus, am Netz **und** im Akkubetrieb; ein Startup-Task setzt es nach jedem Neustart erneut (gegen Maus-Hänger),
 - `Defender-CpuLimit.ps1`: Defender-Scans höchstens 10 % CPU, niedrige Priorität, nur im Leerlauf,
 - `Power-MaxPerformance.ps1`: am Netzteil maximale Leistung, kein Standby, USB und Geräte nie abschalten.
+- `Wallpaper.ps1`: Desktop-Hintergrund auf das Elektronik-Bild `assets\Elektronik-Wallpaper.png` (Füllen; Bild wird nach Eigene Bilder kopiert, mehrfach ausführbar),
 - `Desktop-Shortcuts.ps1`: Desktop-Symbole für Opera, GridCraft, WordCraft, DeckCraft, ScreenCraft (nur wenn installiert und noch keins da ist) sowie `Herunterfahren.bat`, `Neustart.bat` und `Opera-Verlauf-loeschen.bat`,
 - `Opera-Google-Start.ps1`: Opera startet mit google.de und kopiert die Erweiterung `opera-google-newtab` nach `C:\tools` (jeder neue Tab soll google.de öffnen; `--load-extension` ist in einem Testprofil nicht angesprungen, also nach dem Opera-Neustart prüfen),
 - `Search-CpuLimit.ps1`: Windows-Suche (SearchIndexer, SearchProtocolHost, SearchFilterHost) hart auf 5 % CPU begrenzt (Startup-Task mit Job-Object, Kopie in `%ProgramData%\WinCustAdp`) plus Idle-CPU- und sehr niedrige I/O-Priorität,
