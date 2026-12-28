@@ -10,3 +10,5 @@ tools/mp3_tag/
 tools/anydesk/
 tools/*.exe
 tools/*.msi
+# Local router credentials (normally stored outside the repo in %LOCALAPPDATA%)
+router-zugang.json
