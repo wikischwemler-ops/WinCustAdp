@@ -21,4 +21,4 @@ Double-click `Customize.cmd` and confirm the administrator rights. To only show 
 .\Customize.ps1 -WhatIf
 ```
 
-All customizations, Opera and undoing changes: [manual (German)](docs/handbuch.md).
+All customizations, Opera and undoing changes: [manual](docs/manual.md).
